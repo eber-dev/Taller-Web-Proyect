@@ -99,27 +99,31 @@
     padding-bottom: 3rem;
 }
 .bloque1,
-.bloque2 {
+.bloque2,
+.bloque3 {
     display: flex;
     align-items: center;
     gap: 1rem;
 }
 .bloque1 > p,
-.bloque2 > p {
+.bloque2 > p,
+.bloque3 > p {
     color: var(--texto-suave);
     font-size: 0.9rem;
     width: 80px;
     margin: 0;
 }
 .bloque1 > div,
-.bloque2 > div {
+.bloque2 > div,
+.bloque3 > div {
     display: flex;
     gap: 0.5rem;
     flex-wrap: wrap;
 }
 
 .filtro_disciplina,
-.filtro_horario {
+.filtro_horario,
+.filtro_local {
     color: var(--texto-suave);
     background-color: transparent;
     border: 1px solid var(--borde);
@@ -131,15 +135,17 @@
 }
 
 .filtro_disciplina:hover,
-.filtro_horario:hover {
+.filtro_horario:hover,
+.filtro_local:hover {
     border-color: var(--gray);
     color: var(--texto);
 }
 
 .filtro_disciplina.activo,
-.filtro_horario.activo {
+.filtro_horario.activo,
+.filtro_local.activo {
     background-color: var(--red);
-    color: var(--texto);
+    color: var(--white);
     border-color: var(--red);
 }
 
@@ -433,4 +439,70 @@
 /* Tema claro */
 [data-tema='claro'] .normativa2 > button:hover {
     border-color: var(--red);
+}
+
+/* ---------- Botón «Mis reservas» y estados vacíos ---------- */
+
+.horario-acciones {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.6rem;
+    margin-top: 1rem;
+}
+
+.horario-acciones .mis-reservas {
+    margin-top: 0;
+}
+
+/* El atributo hidden siempre oculta, aunque la clase tenga display. */
+.horario-vacio[hidden],
+.horario-grupo[hidden],
+.bloque3[hidden] {
+    display: none;
+}
+
+/* Cuando un grupo de días no tiene clases con los filtros elegidos */
+.grupo-vacio {
+    grid-column: 1 / -1;
+    margin: 0;
+    padding: 1.2rem;
+    border: 1px dashed var(--borde);
+    border-radius: 4px;
+    color: var(--texto-suave);
+    text-align: center;
+}
+
+/* Cuando no hay ninguna clase (por ejemplo, disciplina sin horarios) */
+.horario-vacio {
+    margin-bottom: 3rem;
+    padding: 3rem 1.5rem;
+    border: 1px dashed var(--borde);
+    border-radius: 8px;
+    text-align: center;
+}
+
+.horario-vacio h2 {
+    margin: 0 0 0.5rem;
+    font-family: 'Oswald', sans-serif;
+    font-size: 1.8rem;
+    color: var(--texto);
+}
+
+.horario-vacio p {
+    margin: 0 0 1.5rem;
+    color: var(--texto-suave);
+}
+
+.vacio-todas {
+    padding: 0.7rem 1rem;
+    font-family: 'Oswald', sans-serif;
+    font-weight: bold;
+    color: var(--texto);
+    background: transparent;
+    border: 1px solid var(--borde);
+    cursor: pointer;
+}
+
+.vacio-todas:hover {
+    border-color: var(--texto-suave);
 }

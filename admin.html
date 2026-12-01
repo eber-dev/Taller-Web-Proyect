@@ -1,0 +1,488 @@
+<!doctype html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="robots" content="noindex" />
+    <title>Panel de administración · Bushido Academy</title>
+    <link rel="icon" type="image/svg+xml" href="./assets/icon/sports_martial_arts.svg" />
+    <script src="./js/tema-inicial.js"></script>
+    <link rel="stylesheet" href="./css/admin.css" />
+    <link rel="stylesheet" href="./css/formularios.css" />
+    <link rel="stylesheet" href="./css/avisos.css" />
+    <!-- Leaflet (mapas). Copiado de https://leafletjs.com/download.html -->
+    <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css"
+        integrity="sha256-p4NxAoJBhIIN+hmNHrzRCf9tD/miZyoHS5obTRR9BMY=" crossorigin="" />
+    <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"
+        integrity="sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo=" crossorigin=""></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Oswald:wght@400..700&display=swap" rel="stylesheet" />
+</head>
+
+<body>
+    <!-- ==================== 1) PANTALLA DE ACCESO ==================== -->
+    <main class="acceso" id="acceso">
+        <form class="acceso-tarjeta" novalidate>
+            <p class="acceso-marca">BUSHIDO <span>ACADEMY</span></p>
+            <h1>Panel de administración</h1>
+            <p class="acceso-texto">Gestiona las disciplinas, los horarios y los locales de la academia.</p>
+            <div class="campo">
+                <label for="pin">PIN de acceso</label>
+                <input id="pin" name="pin" type="password" inputmode="numeric" autocomplete="current-password"
+                    aria-describedby="pin-error" />
+                <p class="campo-error" id="pin-error"></p>
+            </div>
+            <button type="submit" class="boton-primario">Entrar al panel</button>
+            <a href="./index.html" class="acceso-volver">← Volver a la web</a>
+        </form>
+    </main>
+
+    <!-- ==================== 2) PANEL (oculto hasta poner el PIN) ==================== -->
+    <div class="panel" id="panel" hidden>
+        <aside class="panel-menu">
+            <a href="./index.html" class="panel-marca" title="Ir a la web">BUSHIDO <span>ADMIN</span></a>
+            <nav class="panel-nav" aria-label="Secciones del panel">
+                <button type="button" data-seccion="resumen">Resumen</button>
+                <button type="button" data-seccion="disciplinas">Disciplinas</button>
+                <button type="button" data-seccion="horarios">Horarios</button>
+                <button type="button" data-seccion="locales">Locales</button>
+            </nav>
+            <div class="panel-herramientas">
+                <button type="button" data-herramienta="exportar">Exportar datos</button>
+                <button type="button" data-herramienta="importar">Importar datos</button>
+                <input type="file" id="archivo-importar" accept="application/json,.json" hidden />
+                <a href="./index.html" target="_blank" rel="noopener">Ver la web ↗</a>
+                <button type="button" data-herramienta="salir">Cerrar sesión</button>
+            </div>
+        </aside>
+
+        <!-- Aquí js/admin.js coloca la sección elegida en el menú -->
+        <main class="panel-contenido" id="panel-contenido"></main>
+    </div>
+
+    <!-- Zona de avisos breves (js/avisos.js) -->
+    <div class="avisos" role="status" aria-live="polite"></div>
+
+
+    <!-- ================================================================
+         PLANTILLAS (<template>): el navegador NO las muestra.
+         js/admin.js, js/ventanas.js y js/formularios.js las copian
+         y rellenan los huecos marcados con data-campo="...".
+         ================================================================ -->
+
+    <!-- ---------- Ventanas ---------- -->
+
+    <template id="plantilla-ventana">
+        <dialog class="ventana">
+            <header class="ventana-cabecera">
+                <h2 class="ventana-titulo"></h2>
+                <button type="button" class="ventana-cerrar" aria-label="Cerrar">×</button>
+            </header>
+            <div class="ventana-cuerpo"></div>
+        </dialog>
+    </template>
+
+    <template id="plantilla-confirmar">
+        <div>
+            <p class="ventana-texto" data-campo="mensaje"></p>
+            <div class="ventana-acciones">
+                <button type="button" class="boton-secundario" data-cancelar>Cancelar</button>
+                <button type="button" class="boton-peligro" data-campo="aceptar"></button>
+            </div>
+        </div>
+    </template>
+
+    <template id="plantilla-avisar">
+        <div>
+            <p class="ventana-texto" data-campo="mensaje"></p>
+            <div class="ventana-acciones">
+                <button type="button" class="boton-primario" data-cancelar>Entendido</button>
+            </div>
+        </div>
+    </template>
+
+    <!-- ---------- Sección: Resumen ---------- -->
+
+    <template id="plantilla-resumen">
+        <section>
+            <header class="seccion-cabecera">
+                <div>
+                    <h1>Resumen</h1>
+                    <p>Vista general de lo que se muestra en la web.</p>
+                </div>
+            </header>
+            <div class="metricas">
+                <div class="metrica">
+                    <span>Disciplinas</span>
+                    <strong data-campo="disciplinas"></strong>
+                    <small><span data-campo="visibles"></span> visibles en Servicios</small>
+                </div>
+                <div class="metrica">
+                    <span>Horarios</span>
+                    <strong data-campo="horarios"></strong>
+                    <small><span data-campo="clases"></span> clases por semana</small>
+                </div>
+                <div class="metrica">
+                    <span>Locales</span>
+                    <strong data-campo="locales"></strong>
+                    <small><span data-campo="salas"></span> salas en total</small>
+                </div>
+                <div class="metrica">
+                    <span>Reservas</span>
+                    <strong data-campo="reservas"></strong>
+                    <small>hechas en este navegador</small>
+                </div>
+            </div>
+            <section class="bloque">
+                <h2>Accesos rápidos</h2>
+                <div class="acciones-rapidas">
+                    <button type="button" class="boton-secundario" data-nuevo="disciplina">+ Nueva disciplina</button>
+                    <button type="button" class="boton-secundario" data-nuevo="horario">+ Nuevo horario</button>
+                    <button type="button" class="boton-secundario" data-nuevo="local">+ Nuevo local</button>
+                </div>
+            </section>
+            <section class="bloque">
+                <h2>¿Dónde se guardan los datos?</h2>
+                <p>
+                    En el <code>localStorage</code> de este navegador. Si abres la web en otro
+                    ordenador no verás estos cambios: usa <strong>Exportar datos</strong> aquí y
+                    <strong>Importar datos</strong> allí.
+                </p>
+                <button type="button" class="boton-secundario boton-peligro-suave" data-restablecer>
+                    Restablecer datos de ejemplo
+                </button>
+            </section>
+        </section>
+    </template>
+
+    <!-- ---------- Sección: Disciplinas ---------- -->
+
+    <template id="plantilla-seccion-disciplinas">
+        <section>
+            <header class="seccion-cabecera">
+                <div>
+                    <h1>Disciplinas</h1>
+                    <p>Lo que aparece en Servicios y en los filtros de Horarios.</p>
+                </div>
+                <div class="seccion-herramientas">
+                    <input type="search" class="buscador" placeholder="Buscar" aria-label="Buscar disciplinas" />
+                    <button type="button" class="boton-primario" data-nuevo="disciplina">+ Nueva disciplina</button>
+                </div>
+            </header>
+            <div class="tabla-contenedor">
+                <table class="tabla">
+                    <thead>
+                        <tr>
+                            <th scope="col">Disciplina</th>
+                            <th scope="col">Horarios</th>
+                            <th scope="col">En Servicios</th>
+                            <th scope="col"><span class="sr-only">Acciones</span></th>
+                        </tr>
+                    </thead>
+                    <tbody></tbody>
+                </table>
+            </div>
+            <p class="tabla-sin-resultados" hidden>No hay resultados para esa búsqueda.</p>
+            <div class="vacio" hidden>
+                <p>Todavía no hay disciplinas.</p>
+                <button type="button" class="boton-primario" data-nuevo="disciplina">+ Crear la primera</button>
+            </div>
+        </section>
+    </template>
+
+    <template id="plantilla-fila-disciplina">
+        <tr>
+            <td>
+                <div class="celda-principal">
+                    <img class="miniatura" data-campo="imagen" alt="" />
+                    <div>
+                        <strong data-campo="nombre"></strong>
+                        <small data-campo="beneficio"></small>
+                    </div>
+                </div>
+            </td>
+            <td data-campo="horarios"></td>
+            <td><span class="estado" data-campo="estado"></span></td>
+            <td class="celda-acciones">
+                <button type="button" class="boton-tabla" data-accion="editar">Editar</button>
+                <button type="button" class="boton-tabla boton-tabla-peligro" data-accion="eliminar">Eliminar</button>
+            </td>
+        </tr>
+    </template>
+
+    <!-- ---------- Sección: Horarios ---------- -->
+
+    <template id="plantilla-seccion-horarios">
+        <section>
+            <header class="seccion-cabecera">
+                <div>
+                    <h1>Horarios</h1>
+                    <p>Las clases de la semana. Cada clase pertenece a una sala de un local.</p>
+                </div>
+                <div class="seccion-herramientas">
+                    <input type="search" class="buscador" placeholder="Buscar" aria-label="Buscar horarios" />
+                    <button type="button" class="boton-primario" data-nuevo="horario">+ Nuevo horario</button>
+                </div>
+            </header>
+            <div class="tabla-contenedor">
+                <table class="tabla">
+                    <thead>
+                        <tr>
+                            <th scope="col">Clase</th>
+                            <th scope="col">Cuándo</th>
+                            <th scope="col">Dónde</th>
+                            <th scope="col">Instructor</th>
+                            <th scope="col"><span class="sr-only">Acciones</span></th>
+                        </tr>
+                    </thead>
+                    <tbody></tbody>
+                </table>
+            </div>
+            <p class="tabla-sin-resultados" hidden>No hay resultados para esa búsqueda.</p>
+            <div class="vacio" hidden>
+                <p>Todavía no hay horarios.</p>
+                <button type="button" class="boton-primario" data-nuevo="horario">+ Crear el primero</button>
+            </div>
+        </section>
+    </template>
+
+    <template id="plantilla-fila-horario">
+        <tr>
+            <td><strong data-campo="disciplina"></strong><small data-campo="modalidad"></small></td>
+            <td><strong class="sin-salto" data-campo="hora"></strong><small data-campo="dias"></small></td>
+            <td><strong data-campo="sala"></strong><small data-campo="local"></small></td>
+            <td data-campo="instructor"></td>
+            <td class="celda-acciones">
+                <button type="button" class="boton-tabla" data-accion="editar">Editar</button>
+                <button type="button" class="boton-tabla boton-tabla-peligro" data-accion="eliminar">Eliminar</button>
+            </td>
+        </tr>
+    </template>
+
+    <!-- ---------- Sección: Locales ---------- -->
+
+    <template id="plantilla-seccion-locales">
+        <section>
+            <header class="seccion-cabecera">
+                <div>
+                    <h1>Locales</h1>
+                    <p>Las sedes de la academia. Aparecen en el mapa de la página Nosotros.</p>
+                </div>
+                <div class="seccion-herramientas">
+                    <input type="search" class="buscador" placeholder="Buscar" aria-label="Buscar locales" />
+                    <button type="button" class="boton-primario" data-nuevo="local">+ Nuevo local</button>
+                </div>
+            </header>
+            <div class="tabla-contenedor">
+                <table class="tabla">
+                    <thead>
+                        <tr>
+                            <th scope="col">Local</th>
+                            <th scope="col">Salas</th>
+                            <th scope="col">Horarios</th>
+                            <th scope="col"><span class="sr-only">Acciones</span></th>
+                        </tr>
+                    </thead>
+                    <tbody></tbody>
+                </table>
+            </div>
+            <p class="tabla-sin-resultados" hidden>No hay resultados para esa búsqueda.</p>
+            <div class="vacio" hidden>
+                <p>Todavía no hay locales.</p>
+                <button type="button" class="boton-primario" data-nuevo="local">+ Crear el primero</button>
+            </div>
+        </section>
+    </template>
+
+    <template id="plantilla-fila-local">
+        <tr>
+            <td><strong data-campo="nombre"></strong><small data-campo="direccion"></small></td>
+            <td><strong data-campo="total-salas"></strong><small data-campo="salas"></small></td>
+            <td data-campo="horarios"></td>
+            <td class="celda-acciones">
+                <button type="button" class="boton-tabla" data-accion="editar">Editar</button>
+                <button type="button" class="boton-tabla boton-tabla-peligro" data-accion="eliminar">Eliminar</button>
+            </td>
+        </tr>
+    </template>
+
+    <!-- ---------- Formulario: disciplina ---------- -->
+
+    <template id="plantilla-form-disciplina">
+        <form class="formulario" novalidate>
+            <div class="campo">
+                <label for="d-nombre">Nombre</label>
+                <input id="d-nombre" name="nombre" maxlength="30" autocomplete="off" />
+                <p class="campo-error" data-error-de="nombre"></p>
+            </div>
+            <div class="campo">
+                <label for="d-descripcion">Descripción</label>
+                <textarea id="d-descripcion" name="descripcion" rows="3" maxlength="220"
+                    aria-describedby="d-descripcion-ayuda"></textarea>
+                <p class="campo-ayuda" id="d-descripcion-ayuda">Una o dos frases sobre qué se entrena y para quién es.</p>
+                <p class="campo-error" data-error-de="descripcion"></p>
+            </div>
+            <div class="campo">
+                <label for="d-beneficio">Beneficio principal</label>
+                <input id="d-beneficio" name="beneficio" maxlength="32" placeholder="Ej.: Equilibrio y Flexibilidad" />
+                <p class="campo-error" data-error-de="beneficio"></p>
+            </div>
+            <fieldset class="campo">
+                <legend>Icono del beneficio</legend>
+                <div class="iconos-grid" data-campo="iconos"></div>
+            </fieldset>
+            <div class="campo">
+                <label for="d-imagen">Imagen de portada</label>
+                <div class="imagen-selector">
+                    <img class="imagen-previa" data-campo="previa" alt="Vista previa de la portada" />
+                    <div class="imagen-controles">
+                        <select id="d-imagen" name="imagen"></select>
+                        <label for="d-archivo" class="campo-ayuda">O sube una foto propia (máximo 500 KB):</label>
+                        <input id="d-archivo" type="file" name="archivo" accept="image/jpeg,image/png,image/webp" />
+                        <p class="campo-error" data-error-de="archivo"></p>
+                    </div>
+                </div>
+            </div>
+            <label class="campo-check">
+                <input type="checkbox" name="enServicios" />
+                <span>Mostrar en la página de Servicios</span>
+            </label>
+            <p class="error-general" role="alert"></p>
+            <div class="ventana-acciones">
+                <button type="button" class="boton-secundario" data-cancelar>Cancelar</button>
+                <button type="submit" class="boton-primario" data-campo="guardar">Crear disciplina</button>
+            </div>
+        </form>
+    </template>
+
+    <!-- Una opción del selector de iconos -->
+    <template id="plantilla-icono">
+        <label class="icono-opcion">
+            <input type="radio" name="icono" />
+            <img alt="" />
+            <span></span>
+        </label>
+    </template>
+
+    <!-- ---------- Formulario: horario ---------- -->
+
+    <template id="plantilla-form-horario">
+        <form class="formulario" novalidate>
+            <div class="campo-fila">
+                <div class="campo">
+                    <label for="h-disciplina">Disciplina</label>
+                    <select id="h-disciplina" name="disciplina"></select>
+                </div>
+                <div class="campo">
+                    <label for="h-modalidad">Modalidad o nivel</label>
+                    <input id="h-modalidad" name="modalidad" maxlength="32" autocomplete="off" />
+                    <p class="campo-error" data-error-de="modalidad"></p>
+                </div>
+            </div>
+            <div class="campo">
+                <label for="h-seccion">Días</label>
+                <select id="h-seccion" name="seccion"></select>
+            </div>
+            <div class="campo-fila">
+                <div class="campo">
+                    <label for="h-inicio">Hora de inicio</label>
+                    <input id="h-inicio" name="horaInicio" type="time" min="06:00" max="22:00" step="300" />
+                    <p class="campo-error" data-error-de="horaInicio"></p>
+                </div>
+                <div class="campo">
+                    <label for="h-fin">Hora de fin</label>
+                    <input id="h-fin" name="horaFin" type="time" min="06:30" max="23:00" step="300" />
+                    <p class="campo-error" data-error-de="horaFin"></p>
+                </div>
+            </div>
+            <div class="campo-fila">
+                <div class="campo">
+                    <label for="h-local">Local</label>
+                    <select id="h-local" name="local"></select>
+                </div>
+                <div class="campo">
+                    <label for="h-lugar">Sala</label>
+                    <select id="h-lugar" name="lugar"></select>
+                </div>
+            </div>
+            <div class="campo-fila">
+                <div class="campo">
+                    <label for="h-instructor">Instructor</label>
+                    <input id="h-instructor" name="instructor" maxlength="40" autocomplete="off" />
+                    <p class="campo-error" data-error-de="instructor"></p>
+                </div>
+                <div class="campo">
+                    <label for="h-cargo">Cargo o certificación <span class="campo-opcional">(opcional)</span></label>
+                    <input id="h-cargo" name="cargo" maxlength="40" autocomplete="off" />
+                </div>
+            </div>
+            <label class="campo-check">
+                <input type="checkbox" name="requiereReserva" />
+                <span>Requiere reserva previa <small>(cupo de 15 atletas)</small></span>
+            </label>
+            <p class="error-general" role="alert"></p>
+            <div class="ventana-acciones">
+                <button type="button" class="boton-secundario" data-cancelar>Cancelar</button>
+                <button type="submit" class="boton-primario" data-campo="guardar">Crear horario</button>
+            </div>
+        </form>
+    </template>
+
+    <!-- ---------- Formulario: local ---------- -->
+
+    <template id="plantilla-form-local">
+        <form class="formulario" novalidate>
+            <div class="campo-fila">
+                <div class="campo">
+                    <label for="l-nombre">Nombre</label>
+                    <input id="l-nombre" name="nombre" maxlength="30" autocomplete="off"
+                        placeholder="Ej.: Sede Chamberí" />
+                    <p class="campo-error" data-error-de="nombre"></p>
+                </div>
+                <div class="campo">
+                    <label for="l-direccion">Dirección</label>
+                    <input id="l-direccion" name="direccion" maxlength="60" autocomplete="off" />
+                    <p class="campo-error" data-error-de="direccion"></p>
+                </div>
+            </div>
+            <div class="campo">
+                <label for="l-atencion">Horario de atención</label>
+                <input id="l-atencion" name="atencion" maxlength="60" autocomplete="off" />
+                <p class="campo-error" data-error-de="atencion"></p>
+            </div>
+            <div class="campo">
+                <label for="l-salas">Salas</label>
+                <textarea id="l-salas" name="salas" rows="3" aria-describedby="l-salas-ayuda"></textarea>
+                <p class="campo-ayuda" id="l-salas-ayuda">Escribe una sala por línea. Ej.: Tatami 1, Ring central…</p>
+                <p class="campo-error" data-error-de="salas"></p>
+            </div>
+            <div class="campo">
+                <span class="campo-etiqueta">Ubicación en el mapa</span>
+                <div class="mapa-selector" data-campo="mapa"></div>
+                <p class="campo-ayuda">Haz clic en el mapa para colocar el local. También puedes escribir las coordenadas.</p>
+                <div class="campo-fila">
+                    <div class="campo">
+                        <label for="l-lat">Latitud</label>
+                        <input id="l-lat" name="lat" type="number" step="0.0001" />
+                    </div>
+                    <div class="campo">
+                        <label for="l-lng">Longitud</label>
+                        <input id="l-lng" name="lng" type="number" step="0.0001" />
+                    </div>
+                </div>
+                <p class="campo-error" data-error-de="lat"></p>
+            </div>
+            <p class="error-general" role="alert"></p>
+            <div class="ventana-acciones">
+                <button type="button" class="boton-secundario" data-cancelar>Cancelar</button>
+                <button type="submit" class="boton-primario" data-campo="guardar">Crear local</button>
+            </div>
+        </form>
+    </template>
+
+    <script type="module" src="./js/admin.js"></script>
+</body>
+
+</html>

@@ -1,22 +1,27 @@
-import { horariosGym } from './horario.js';
+import { obtenerHorarios } from './datos.js';
+import { escapar } from './plantillas.js';
 
 const CLAVE = 'reservasBushido';
 
 // Lista de clases que se pueden reservar: una por cada día de cada horario.
-const clases = [];
-for (const horario of horariosGym) {
-    if (horario.requiereReserva) {
-        for (const dia of horario.dias) {
-            clases.push({
-                idHorario: horario.id,
-                disciplina: horario.disciplina,
-                dia: dia,
-                horaInicio: horario.horaInicio,
-                horaFin: horario.horaFin,
-            });
+// Se calcula al abrir el formulario para incluir los horarios creados.
+const listarClases = () => {
+    const clases = [];
+    for (const horario of obtenerHorarios()) {
+        if (horario.requiereReserva) {
+            for (const dia of horario.dias) {
+                clases.push({
+                    idHorario: horario.id,
+                    disciplina: horario.disciplina,
+                    dia: dia,
+                    horaInicio: horario.horaInicio,
+                    horaFin: horario.horaFin,
+                });
+            }
         }
     }
-}
+    return clases;
+};
 
 const leerReservas = () => {
     const guardado = localStorage.getItem(CLAVE);
@@ -29,11 +34,10 @@ const guardarReservas = (reservas) => {
 };
 
 // Evita que lo que escribe el usuario se lea como HTML.
-const limpiar = (texto) => {
-    return texto.replaceAll('<', '&lt;').replaceAll('>', '&gt;');
-};
+const limpiar = escapar;
 
 export const iniciarReserva = (dialogo, modo, idHorario) => {
+    const clases = listarClases();
     const titulo = dialogo.querySelector('#reserva-titulo');
     const contenido = dialogo.querySelector('#reserva-contenido');
     const cerrar = () => dialogo.close();
@@ -45,7 +49,7 @@ export const iniciarReserva = (dialogo, modo, idHorario) => {
         let items = '';
         for (let i = 0; i < reservas.length; i++) {
             const reserva = reservas[i];
-            items += `<li class="reserva-item"><div><strong>${reserva.disciplina}</strong><p>${reserva.dia} · ${reserva.horaInicio} - ${reserva.horaFin}</p><p>${limpiar(reserva.nombre)}</p></div><button type="button" class="cancelar" data-posicion="${i}">CANCELAR</button></li>`;
+            items += `<li class="reserva-item"><div><strong>${limpiar(reserva.disciplina)}</strong><p>${reserva.dia} · ${reserva.horaInicio} - ${reserva.horaFin}</p><p>${limpiar(reserva.nombre)}</p></div><button type="button" class="cancelar" data-posicion="${i}">CANCELAR</button></li>`;
         }
         if (reservas.length === 0) {
             items = '<li class="reserva-vacio">Todavía no tienes reservas en este navegador.</li>';
@@ -72,7 +76,7 @@ export const iniciarReserva = (dialogo, modo, idHorario) => {
     // Pantalla que se muestra después de guardar.
     const mostrarConfirmacion = (reserva) => {
         titulo.textContent = '¡RESERVA CONFIRMADA!';
-        contenido.innerHTML = `<p class="reserva-texto">${limpiar(reserva.nombre)}, te esperamos el <strong>${reserva.dia}</strong> de <strong>${reserva.horaInicio} a ${reserva.horaFin}</strong> en <strong>${reserva.disciplina}</strong>.</p><div class="reserva-actions"><button type="button" class="ver">VER MIS RESERVAS</button><button type="button" class="reserva-primary salir">CERRAR</button></div>`;
+        contenido.innerHTML = `<p class="reserva-texto">${limpiar(reserva.nombre)}, te esperamos el <strong>${reserva.dia}</strong> de <strong>${reserva.horaInicio} a ${reserva.horaFin}</strong> en <strong>${limpiar(reserva.disciplina)}</strong>.</p><div class="reserva-actions"><button type="button" class="ver">VER MIS RESERVAS</button><button type="button" class="reserva-primary salir">CERRAR</button></div>`;
         contenido.querySelector('.ver').addEventListener('click', mostrarLista);
         contenido.querySelector('.salir').addEventListener('click', cerrar);
     };
@@ -130,11 +134,13 @@ export const iniciarReserva = (dialogo, modo, idHorario) => {
         titulo.textContent = 'RESERVA TU CLASE';
 
         // Si venimos de una tarjeta (idHorario distinto de 0), solo mostramos esa clase.
+        // Si ese horario ya no existe (por ejemplo, se eliminó), se muestran todas.
+        if (!clases.some((clase) => clase.idHorario === idHorario)) idHorario = 0;
         let opciones = '';
         for (let i = 0; i < clases.length; i++) {
             const clase = clases[i];
             if (idHorario !== 0 && clase.idHorario !== idHorario) continue;
-            opciones += `<option value="${i}">${clase.disciplina} · ${clase.dia} · ${clase.horaInicio} - ${clase.horaFin}</option>`;
+            opciones += `<option value="${i}">${limpiar(clase.disciplina)} · ${clase.dia} · ${clase.horaInicio} - ${clase.horaFin}</option>`;
         }
 
         contenido.innerHTML = `<form class="reserva-form" novalidate><label>Nombre completo<input name="nombre" /></label><label>Correo<input name="correo" type="email" /></label><label>Celular<input name="telefono" maxlength="9" placeholder="9XXXXXXXX" /></label><label>Clase<select name="clase">${opciones}</select></label><p class="reserva-error"></p><div class="reserva-actions"><button type="submit" class="reserva-primary">CONFIRMAR RESERVA</button></div></form>`;

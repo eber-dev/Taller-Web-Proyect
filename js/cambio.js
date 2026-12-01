@@ -9,5 +9,10 @@ export async function cargarmodulo(pagina) {
     contenido.innerHTML = modulo;
     enlazarReservas();
 
+    // Los elementos con data-anio muestran el año actual.
+    for (const elemento of contenido.querySelectorAll('[data-anio]')) {
+        elemento.textContent = new Date().getFullYear();
+    }
+
     window.scrollTo(0, 0);
 }

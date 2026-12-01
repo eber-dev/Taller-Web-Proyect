@@ -89,7 +89,12 @@
 .disciplina-img>img {
     width: 100%;
     display: block;
-    transition: transform 0.5s;
+    /* Misma proporción que las fotos originales, también para las subidas. */
+    aspect-ratio: 426 / 235;
+    object-fit: cover;
+    transition:
+        transform 0.5s,
+        filter 0.5s;
 }
 
 .disciplina_info {
@@ -103,6 +108,9 @@
 
 .disciplina_info>h1 {
     color: var(--texto);
+    font-family: 'Oswald', sans-serif;
+    letter-spacing: 0.02em;
+    text-align: center;
     margin-top: 1.5rem;
     margin-bottom: 0.5rem;
 }
@@ -130,6 +138,7 @@
 .disciplina_info>button:hover {
     cursor: pointer;
     background-color: var(--red);
+    color: var(--white);
 }
 
 .disciplina_beneficio {

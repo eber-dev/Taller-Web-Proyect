@@ -1,6 +1,6 @@
 <div class="nosotros1">
     <h1>DISCIPLINA Y HONOR</h1>
-    <p>Forjando guerreros y líderes en el corazón de Madrid dos</p>
+    <p>Forjando guerreros y líderes en el corazón de Madrid</p>
     <p>desde hace más de dos décadas.</p>
 </div>
 
@@ -65,3 +65,80 @@
         <img src="./assets/icon/visibility.svg" alt="visibility" />
     </div>
 </div>
+
+<section class="ubicacion" id="ubicacion" aria-labelledby="ubicacion-titulo">
+    <div class="ubicacion-cabecera">
+        <p class="ubicacion-kicker"><span class="ubicacion-linea"></span>VISÍTANOS</p>
+        <h2 id="ubicacion-titulo">ENCUÉNTRANOS EN MADRID</h2>
+        <p>
+            Estamos a pocos minutos del metro, con aparcamiento público cerca.
+            Selecciona un punto de la lista para verlo en el mapa.
+        </p>
+    </div>
+
+    <div class="ubicacion-grid">
+        <div class="mapa" id="mapa-academia" role="region" aria-label="Mapa con la ubicación de Bushido Academy">
+            <p class="mapa-cargando">Cargando mapa…</p>
+        </div>
+
+        <!-- Los locales salen de los datos del panel de administración (js/mapa.js). -->
+        <aside class="ubicacion-info">
+            <h3>NUESTROS LOCALES</h3>
+            <ul class="locales-lista"></ul>
+
+            <h3>TRANSPORTE CERCANO</h3>
+            <ul class="puntos-lista"></ul>
+        </aside>
+    </div>
+</section>
+
+<!-- ===== Plantillas que usa js/mapa.js (no se muestran) ===== -->
+
+<!-- Un local en la lista de la derecha -->
+<template id="plantilla-local">
+    <li class="local-item">
+        <button type="button" class="punto">
+            <span class="punto-icono punto-academia" aria-hidden="true">武</span>
+            <span class="punto-texto">
+                <strong data-campo="nombre"></strong>
+                <small data-campo="direccion"></small>
+                <small data-campo="atencion"></small>
+            </span>
+        </button>
+        <a class="local-ruta" data-campo="ruta" target="_blank" rel="noopener">Cómo llegar →</a>
+    </li>
+</template>
+
+<!-- Un punto de transporte en la lista -->
+<template id="plantilla-punto">
+    <li>
+        <button type="button" class="punto">
+            <span class="punto-icono" data-campo="simbolo" aria-hidden="true"></span>
+            <span class="punto-texto">
+                <strong data-campo="nombre"></strong>
+                <small data-campo="detalle"></small>
+            </span>
+        </button>
+    </li>
+</template>
+
+<!-- Ventanita que se abre al pulsar un marcador -->
+<template id="plantilla-popup">
+    <div>
+        <strong data-campo="titulo"></strong><br />
+        <span data-campo="detalle"></span>
+    </div>
+</template>
+
+<!-- Dibujo del marcador del mapa -->
+<template id="plantilla-marcador">
+    <span><b data-campo="simbolo"></b></span>
+</template>
+
+<!-- Mensaje si el mapa no puede cargarse (sin internet) -->
+<template id="plantilla-mapa-fallo">
+    <div class="mapa-fallo">
+        <p>No se pudo cargar el mapa. Revisa tu conexión a internet.</p>
+        <a data-campo="enlace" target="_blank" rel="noopener">Abrir la ubicación en Google Maps</a>
+    </div>
+</template>

@@ -108,6 +108,7 @@
     border-left: 1.5px solid var(--gray);
     border-right: 1.5px solid var(--gray);
     border-bottom: 5px solid var(--gray);
+    transition: border-color 0.3s ease;
 }
 
 .card-inicio:hover {
@@ -242,15 +243,18 @@
     color: var(--black);
 }
 
-/* Tema claro */
+/* Tema claro
+   Difuminado nivelado: mismos cortes que el tema oscuro (0/40/75/100 %)
+   y una rampa de opacidad lineal (0.12 → 0.44) para que el tono sea
+   uniforme y el lado del texto no quede lavado. */
 [data-tema='claro'] .inicio1 {
     background-image:
         linear-gradient(
             to left,
-            rgba(255, 255, 255, 0) 0%,
-            rgba(255, 255, 255, 0.15) 40%,
-            rgba(255, 255, 255, 0.45) 75%,
-            rgba(255, 255, 255, 0.7) 100%
+            rgba(255, 255, 255, 0.12) 0%,
+            rgba(255, 255, 255, 0.25) 40%,
+            rgba(255, 255, 255, 0.36) 75%,
+            rgba(255, 255, 255, 0.44) 100%
         ),
         url('../assets/img/Imagen_Inicio.jpeg');
 }
@@ -269,5 +273,5 @@
 }
 
 [data-tema='claro'] .secundario:hover {
-    border-color: var(--);
+    border-color: var(--white);
 }

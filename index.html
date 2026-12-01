@@ -1,21 +1,15 @@
 <!doctype html>
-<html lang="en">
+<html lang="es">
 
 <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Bushido Academy</title>
-    <script>
-        try {
-            const guardado = localStorage.getItem('tema');
-            const tema =
-                guardado ||
-                (matchMedia('(prefers-color-scheme: light)').matches
-                    ? 'claro'
-                    : 'oscuro');
-            document.documentElement.dataset.tema = tema;
-        } catch { }
-    </script>
+    <title>Bushido Academy · Artes marciales en Madrid</title>
+    <meta name="description"
+        content="Bushido Academy: academia de artes marciales en Madrid. Muay Thai, Jiu-Jitsu, Boxeo, MMA y más. Reserva tu primera clase gratuita." />
+    <meta name="theme-color" content="#0d1010" />
+    <link rel="icon" type="image/svg+xml" href="./assets/icon/sports_martial_arts.svg" />
+    <script src="./js/tema-inicial.js"></script>
     <link rel="stylesheet" href="./css/style.css" />
     <link rel="stylesheet" href="./css/inicio.css" />
     <link rel="stylesheet" href="./css/nosotros.css" />
@@ -24,6 +18,13 @@
     <link rel="stylesheet" href="./css/test.css" />
     <link rel="stylesheet" href="./css/tutorial.css">
     <link rel="stylesheet" href="./css/reservas.css">
+    <link rel="stylesheet" href="./css/avisos.css">
+    <link rel="stylesheet" href="./css/mapa.css">
+    <!-- Leaflet (mapas). Copiado de https://leafletjs.com/download.html -->
+    <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css"
+        integrity="sha256-p4NxAoJBhIIN+hmNHrzRCf9tD/miZyoHS5obTRR9BMY=" crossorigin="" />
+    <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"
+        integrity="sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo=" crossorigin=""></script>
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link href="https://fonts.googleapis.com/css2?family=Oswald:wght@200..700&display=swap" rel="stylesheet" />
@@ -31,18 +32,36 @@
 
 <body>
     <header class="encabezado">
-        <h1>BUSHIDO ACADEMY</h1>
+        <h1><button type="button" class="marca" aria-label="Bushido Academy, ir al inicio">BUSHIDO <span>ACADEMY</span></button></h1>
 
-        <nav>
-            <button class="inicio seleccionado">Inicio</button>
+        <nav id="menu-principal" aria-label="Principal">
+            <button class="inicio seleccionado" aria-current="page">Inicio</button>
             <button class="nosotros">Nosotros</button>
             <button class="servicios">Servicios</button>
             <button class="horarios">Horarios</button>
             <button class="test">Encuentra tu disciplina</button>
         </nav>
 
-        <button class="menu-hamburguesa" aria-label="Abrir menú">☰</button>
-        <button class="tema-toggle" type="button" aria-label="Cambiar tema">☀️</button>
+        <button class="menu-hamburguesa" type="button" aria-label="Abrir menú" aria-expanded="false"
+            aria-controls="menu-principal">
+            <svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true" fill="none" stroke="currentColor"
+                stroke-width="2" stroke-linecap="round">
+                <path d="M4 7h16M4 12h16M4 17h16" />
+            </svg>
+        </button>
+        <!-- Los dos iconos están siempre en el HTML; el CSS muestra uno según el tema. -->
+        <button class="tema-toggle" type="button" aria-label="Cambiar tema">
+            <svg class="icono-sol" viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" fill="none"
+                stroke="currentColor" stroke-width="2" stroke-linecap="round">
+                <circle cx="12" cy="12" r="4" />
+                <path
+                    d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M4.93 19.07l1.41-1.41M17.66 6.34l1.41-1.41" />
+            </svg>
+            <svg class="icono-luna" viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" fill="none"
+                stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z" />
+            </svg>
+        </button>
 
         <div class="gratis">
             <button class="ayuda" aria-label="Ver tutorial" title="Ver tutorial">?</button>
@@ -50,28 +69,38 @@
         </div>
     </header>
 
-    <div id="contenido"></div>
+    <main id="contenido"></main>
 
     <footer class="pie">
         <div class="pie1">
             <h1>BUSHIDO ACADEMY</h1>
-            <p>© 2024 Bushido Academy Madrid. Disciplina y Honor.</p>
+            <p>© <span data-anio>2024</span> Bushido Academy Madrid. Disciplina y Honor.</p>
             <div>
-                <img src="./assets/icon/share.svg" alt="share" />
-                <img src="./assets/icon/location.svg" alt="share" />
+                <button type="button" class="pie-icono" data-compartir aria-label="Compartir la página"
+                    title="Compartir">
+                    <img src="./assets/icon/share.svg" alt="" />
+                </button>
+                <button type="button" class="pie-icono" data-ir="ubicacion" aria-label="Ver ubicación en el mapa"
+                    title="Ubicación">
+                    <img src="./assets/icon/location.svg" alt="" />
+                </button>
             </div>
         </div>
         <div class="pie2">
             <h2>ENLACES</h2>
-            <p>Contacto</p>
+            <p><button type="button" class="pie-enlace" data-ir="ubicacion">Contacto y ubicación</button></p>
             <p>Aviso legal</p>
+            <p><a class="pie-enlace pie-admin" href="./admin.html">Administración</a></p>
         </div>
         <div class="pie3">
             <h2>LEGAL</h2>
-            <p>Politica de privacidad</p>
+            <p>Política de privacidad</p>
             <p>Cookies</p>
         </div>
     </footer>
+
+    <!-- Zona donde aparecen los avisos breves (js/avisos.js). -->
+    <div class="avisos" role="status" aria-live="polite"></div>
 
     <script src="./js/index.js" type="module"></script>
 </body>

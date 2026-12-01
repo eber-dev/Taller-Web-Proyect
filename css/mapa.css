@@ -1,0 +1,307 @@
+/* =========================================================
+   Nosotros · Ubicación con mapa
+   ========================================================= */
+
+.ubicacion {
+    padding: 5rem 4rem;
+    background-color: var(--bg);
+}
+
+.ubicacion-cabecera {
+    max-width: 46rem;
+    margin-bottom: 2.5rem;
+}
+
+.ubicacion-kicker {
+    display: flex;
+    align-items: center;
+    gap: 0.6rem;
+    margin: 0 0 0.6rem;
+    color: var(--acento-texto);
+    font-size: 0.9rem;
+    font-weight: 700;
+    letter-spacing: 0.15em;
+}
+
+.ubicacion-linea {
+    width: 40px;
+    height: 3px;
+    background-color: var(--red);
+}
+
+.ubicacion-cabecera h2 {
+    margin: 0 0 0.8rem;
+    font-family: 'Oswald', sans-serif;
+    font-size: clamp(2rem, 4vw, 3rem);
+    line-height: 1.1;
+    color: var(--texto);
+}
+
+.ubicacion-cabecera > p:last-child {
+    margin: 0;
+    font-size: 1.15rem;
+    line-height: 1.6;
+    color: var(--texto-suave);
+}
+
+.ubicacion-grid {
+    display: grid;
+    grid-template-columns: minmax(0, 1.7fr) minmax(18rem, 1fr);
+    gap: 1.5rem;
+    align-items: stretch;
+}
+
+/* El mapa crea su propio contexto de apilamiento para no tapar el encabezado. */
+.mapa {
+    position: relative;
+    z-index: 0;
+    isolation: isolate;
+    min-height: 460px;
+    border: 1px solid var(--borde);
+    border-radius: 10px;
+    overflow: hidden;
+    background-color: var(--bg-card);
+}
+
+.mapa-cargando,
+.mapa-fallo {
+    position: absolute;
+    inset: 0;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 0.8rem;
+    margin: 0;
+    padding: 1.5rem;
+    color: var(--texto-suave);
+    text-align: center;
+}
+
+.mapa-fallo p {
+    margin: 0;
+}
+
+.mapa-fallo a {
+    color: var(--acento-texto);
+    font-weight: 700;
+}
+
+/* Panel lateral */
+.ubicacion-info {
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+    padding: 1.6rem;
+    border: 1px solid var(--borde);
+    border-radius: 10px;
+    background-color: var(--bg-card);
+}
+
+.ubicacion-info h3 {
+    margin: 0 0 0.3rem;
+    font-family: 'Oswald', sans-serif;
+    font-size: 0.95rem;
+    letter-spacing: 0.1em;
+    color: var(--acento-texto);
+}
+
+.locales-lista {
+    padding-bottom: 1rem !important;
+    border-bottom: 1px solid var(--borde);
+}
+
+.local-ruta {
+    display: inline-block;
+    margin: 0.2rem 0 0.4rem 3.35rem;
+    color: var(--acento-texto);
+    font-size: 0.85rem;
+    font-weight: 700;
+    text-decoration: none;
+}
+
+.local-ruta:hover {
+    text-decoration: underline;
+}
+
+.puntos-lista,
+.locales-lista {
+    display: flex;
+    flex-direction: column;
+    gap: 0.4rem;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+}
+
+.punto {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    width: 100%;
+    padding: 0.6rem 0.7rem;
+    border: 1px solid transparent;
+    border-radius: 6px;
+    background: transparent;
+    color: var(--texto);
+    text-align: left;
+    cursor: pointer;
+    transition:
+        background-color 0.15s ease,
+        border-color 0.15s ease;
+}
+
+.punto:hover {
+    background-color: var(--bg-alt);
+}
+
+
+.punto-texto {
+    display: flex;
+    flex-direction: column;
+    gap: 0.15rem;
+    min-width: 0;
+}
+
+.punto-texto strong {
+    font-size: 0.95rem;
+}
+
+.punto-texto small {
+    color: var(--texto-suave);
+    font-size: 0.8rem;
+}
+
+/* Iconos de los puntos (lista y mapa) */
+.punto-icono,
+.marcador span {
+    display: grid;
+    place-items: center;
+    flex: 0 0 auto;
+    font-family: Arial, Helvetica, sans-serif;
+    font-weight: 700;
+    color: #fff;
+}
+
+.punto-icono {
+    width: 1.9rem;
+    height: 1.9rem;
+    border-radius: 50%;
+    font-size: 0.85rem;
+}
+
+.punto-academia,
+.marcador-academia span {
+    background-color: var(--red);
+}
+
+.punto-metro,
+.marcador-metro span {
+    background-color: #1f5fbf;
+}
+
+.punto-bus,
+.marcador-bus span {
+    background-color: #2e8540;
+}
+
+.punto-parking,
+.marcador-parking span {
+    background-color: #3b4a6b;
+}
+
+/* Marcadores de Leaflet */
+.marcador {
+    background: none;
+    border: none;
+}
+
+.marcador span {
+    width: 100%;
+    height: 100%;
+    border: 2px solid #fff;
+    border-radius: 50%;
+    font-size: 0.8rem;
+    box-shadow: 0 3px 10px rgba(0, 0, 0, 0.45);
+}
+
+/* La academia se dibuja como un pin. */
+.marcador-academia span {
+    border-radius: 50% 50% 50% 0;
+    transform: rotate(-45deg);
+    font-size: 1.1rem;
+}
+
+.marcador-academia span > b {
+    transform: rotate(45deg);
+}
+
+/* En el tema oscuro el mapa de OpenStreetMap se oscurece con un filtro. */
+:root:not([data-tema='claro']) .mapa .leaflet-tile-pane {
+    filter: invert(1) hue-rotate(180deg) brightness(0.9) contrast(0.9) saturate(0.6);
+}
+
+/* Ventanas emergentes del mapa con los colores del tema */
+.mapa .leaflet-popup-content-wrapper,
+.mapa .leaflet-popup-tip {
+    background-color: var(--bg-card);
+    color: var(--texto);
+    box-shadow: 0 6px 20px rgba(0, 0, 0, 0.35);
+}
+
+.mapa .leaflet-popup-content {
+    margin: 0.8rem 1rem;
+    font-family: Arial, Helvetica, sans-serif;
+    font-size: 0.9rem;
+    line-height: 1.45;
+}
+
+.mapa .leaflet-popup-content strong {
+    font-family: 'Oswald', sans-serif;
+    font-size: 1rem;
+    color: var(--acento-texto);
+}
+
+.mapa .leaflet-container a.leaflet-popup-close-button {
+    color: var(--texto-suave);
+}
+
+.mapa .leaflet-bar a {
+    background-color: var(--bg-card);
+    color: var(--texto);
+    border-bottom-color: var(--borde);
+}
+
+.mapa .leaflet-bar a:hover {
+    background-color: var(--bg-alt);
+}
+
+@media (max-width: 1100px) {
+    .ubicacion {
+        padding: 4rem 2rem;
+    }
+}
+
+@media (max-width: 900px) {
+    .ubicacion-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .mapa {
+        min-height: 360px;
+    }
+}
+
+@media (max-width: 600px) {
+    .ubicacion {
+        padding: 3rem 1.25rem;
+    }
+
+    .mapa {
+        min-height: 300px;
+    }
+
+    .ubicacion-info {
+        padding: 1.2rem;
+    }
+}

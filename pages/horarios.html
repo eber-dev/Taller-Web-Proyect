@@ -1,11 +1,13 @@
 <div class="horario1">
     <section>
         <span class="cuadro"></span>
-        <h3>CALENDARIO OFICIAL 2024</h3>
+        <h3>CALENDARIO OFICIAL <span data-anio>2024</span></h3>
     </section>
 
     <h1>HORARIOS DE ENTRENAMIENTO</h1>
-    <button type="button" class="mis-reservas">MIS RESERVAS</button>
+    <div class="horario-acciones">
+        <button type="button" class="mis-reservas">MIS RESERVAS</button>
+    </div>
 </div>
 
 <div class="horario2">
@@ -19,11 +21,11 @@
 
     <div class="totales">
         <div>
-            <h2>44</h2>
+            <h2 data-total="clases">40</h2>
             <p>CLASES/SEM</p>
         </div>
         <div>
-            <h2>5</h2>
+            <h2 data-total="disciplinas">5</h2>
             <p>DISCIPLINAS</p>
         </div>
         <div>
@@ -36,43 +38,32 @@
 <div class="horario3">
     <div class="bloque1">
         <p>FILTRAR:</p>
-        <div>
-            <button class="filtro_disciplina" data-info="FULL">TODAS</button>
-
-            <button class="filtro_disciplina" data-info="MUAY THAI">
-                MUAY THAI
-            </button>
-
-            <button class="filtro_disciplina" data-info="BRAZILIAN JIU-JITSU">
-                JIU JITSU
-            </button>
-
-            <button class="filtro_disciplina" data-info="BOXEO">BOXEO</button>
-
-            <button class="filtro_disciplina" data-info="MMA">MMA</button>
-
-            <button class="filtro_disciplina" data-info="ACONDICIONAMIENTO">
-                ACONDICIONAMIENTO
-            </button>
-        </div>
+        <!-- Los botones se generan con las disciplinas que tienen horario
+             (se gestionan desde el panel admin.html). -->
+        <div class="filtros-disciplina" role="group" aria-label="Filtrar por disciplina"></div>
     </div>
     <div class="bloque2">
         <p>TURNOS:</p>
-        <div>
-            <button class="filtro_horario" data-id="1">TODOS</button>
-
-            <button class="filtro_horario" data-id="2">
-                MAÑANA(07:00 - 11:30)
-            </button>
-
-            <button class="filtro_horario" data-id="3">
-                TARDE/NOCHE (15:00 - 20:00)
-            </button>
+        <div role="group" aria-label="Filtrar por turno">
+            <button type="button" class="filtro_horario" data-id="1">TODOS</button>
+            <button type="button" class="filtro_horario" data-id="2">MAÑANA</button>
+            <button type="button" class="filtro_horario" data-id="3">TARDE / NOCHE</button>
         </div>
+    </div>
+    <!-- Solo se muestra si la academia tiene más de un local. -->
+    <div class="bloque3" hidden>
+        <p>LOCAL:</p>
+        <div class="filtros-local" role="group" aria-label="Filtrar por local"></div>
     </div>
 </div>
 
 <div class="horario4">
+    <div class="horario-vacio" hidden>
+        <h2 data-campo="titulo">NO HAY SESIONES CON ESTOS FILTROS</h2>
+        <p data-campo="texto">Prueba con otro turno o muestra todas las disciplinas.</p>
+        <button type="button" class="vacio-todas">VER TODAS LAS DISCIPLINAS</button>
+    </div>
+
     <div class="horario-grupo">
         <section class="grupo-header">
             <div class="grupo-titulo">
@@ -106,6 +97,40 @@
         <div class="filtrado3 grid-cartas"></div>
     </div>
 </div>
+
+<!-- ===== Plantillas que usa js/renderizarhorario.js (no se muestran) ===== -->
+
+<!-- Tarjeta de una clase -->
+<template id="plantilla-horario">
+    <div class="carta-horario">
+        <div class="carta-top">
+            <span class="tag-disciplina" data-campo="disciplina"></span>
+            <span class="tag-modalidad" data-campo="modalidad"></span>
+        </div>
+        <div class="carta-tiempo">
+            <h2 data-campo="hora"></h2>
+            <p>TURNO <span data-campo="turno"></span> · <span data-campo="lugar"></span></p>
+        </div>
+        <div class="carta-instructor">
+            <div class="instructor-iniciales" data-campo="iniciales"></div>
+            <div class="instructor-info">
+                <h4 data-campo="instructor"></h4>
+                <p data-campo="cargo"></p>
+            </div>
+        </div>
+        <button class="btn-reservar" data-campo="boton"></button>
+    </div>
+</template>
+
+<!-- Botón de filtro (disciplina o local) -->
+<template id="plantilla-filtro">
+    <button type="button" aria-pressed="false"></button>
+</template>
+
+<!-- Mensaje cuando un grupo de días no tiene clases -->
+<template id="plantilla-grupo-vacio">
+    <p class="grupo-vacio">No hay sesiones con estos filtros en estos días.</p>
+</template>
 
 <div class="horario5">
     <div class="normativas">

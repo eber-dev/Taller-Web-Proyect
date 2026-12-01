@@ -1,0 +1,475 @@
+@import url(./colores.css);
+
+/* =========================================================
+   Panel de administración (admin.html)
+   ========================================================= */
+
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    min-height: 100vh;
+    background-color: var(--bg);
+    color: var(--texto);
+    font-family: Arial, Helvetica, sans-serif;
+    -webkit-font-smoothing: antialiased;
+}
+
+button,
+input,
+select,
+textarea {
+    font-family: inherit;
+}
+
+:focus-visible {
+    outline: 2px solid var(--red);
+    outline-offset: 2px;
+}
+
+/* El atributo hidden siempre oculta, aunque la clase tenga display. */
+[hidden] {
+    display: none !important;
+}
+
+.sr-only {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip: rect(0 0 0 0);
+    white-space: nowrap;
+}
+
+code {
+    padding: 0.1rem 0.35rem;
+    border-radius: 4px;
+    background-color: var(--bg-alt);
+    font-size: 0.9em;
+}
+
+/* ---------- 1) Pantalla de acceso ---------- */
+
+.acceso {
+    min-height: 100vh;
+    display: grid;
+    place-items: center;
+    padding: 1.5rem;
+}
+
+.acceso-tarjeta {
+    width: min(400px, 100%);
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+    padding: 2rem;
+    border: 1px solid var(--borde);
+    border-top: 4px solid var(--red);
+    background-color: var(--bg-card);
+}
+
+.acceso-marca,
+.panel-marca {
+    margin: 0;
+    font-family: 'Oswald', sans-serif;
+    font-size: 1.3rem;
+    font-weight: 700;
+    letter-spacing: 0.04em;
+    color: var(--acento-texto);
+    text-decoration: none;
+}
+
+.acceso-marca span,
+.panel-marca span {
+    color: var(--texto);
+}
+
+.acceso-tarjeta h1 {
+    margin: 0;
+    font-family: 'Oswald', sans-serif;
+    font-size: 2rem;
+    line-height: 1.1;
+}
+
+.acceso-texto {
+    margin: 0;
+    color: var(--texto-suave);
+    line-height: 1.5;
+}
+
+.acceso-volver {
+    color: var(--texto-suave);
+    font-size: 0.9rem;
+    text-align: center;
+}
+
+.acceso-volver:hover {
+    color: var(--acento-texto);
+}
+
+/* ---------- 2) Estructura del panel ---------- */
+
+.panel {
+    display: grid;
+    grid-template-columns: 230px minmax(0, 1fr);
+    min-height: 100vh;
+}
+
+.panel-menu {
+    position: sticky;
+    top: 0;
+    height: 100vh;
+    display: flex;
+    flex-direction: column;
+    gap: 1.5rem;
+    padding: 1.5rem 1rem;
+    border-right: 1px solid var(--borde);
+    background-color: var(--bg-card);
+}
+
+.panel-nav,
+.panel-herramientas {
+    display: flex;
+    flex-direction: column;
+    gap: 0.25rem;
+}
+
+.panel-herramientas {
+    margin-top: auto;
+    padding-top: 1rem;
+    border-top: 1px solid var(--borde);
+}
+
+.panel-nav button,
+.panel-herramientas button,
+.panel-herramientas a {
+    padding: 0.65rem 0.8rem;
+    border: 0;
+    border-left: 3px solid transparent;
+    border-radius: 0;
+    background: transparent;
+    color: var(--texto-suave);
+    font-size: 0.95rem;
+    text-align: left;
+    text-decoration: none;
+    cursor: pointer;
+    transition:
+        background-color 0.15s ease,
+        color 0.15s ease;
+}
+
+.panel-nav button {
+    font-family: 'Oswald', sans-serif;
+    font-size: 1.1rem;
+    letter-spacing: 0.03em;
+    color: var(--texto);
+}
+
+.panel-nav button:hover,
+.panel-herramientas button:hover,
+.panel-herramientas a:hover {
+    background-color: var(--bg-alt);
+    color: var(--texto);
+}
+
+.panel-nav button.activo {
+    border-left-color: var(--red);
+    background-color: var(--seleccion);
+    color: var(--acento-texto);
+}
+
+.panel-contenido {
+    padding: 2rem 2.5rem 4rem;
+    min-width: 0;
+}
+
+/* ---------- Cabecera de cada sección ---------- */
+
+.seccion-cabecera {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: flex-end;
+    justify-content: space-between;
+    gap: 1rem;
+    margin-bottom: 1.5rem;
+}
+
+.seccion-cabecera h1 {
+    margin: 0 0 0.3rem;
+    font-family: 'Oswald', sans-serif;
+    font-size: 2.2rem;
+    letter-spacing: 0.02em;
+}
+
+.seccion-cabecera p {
+    margin: 0;
+    color: var(--texto-suave);
+}
+
+.seccion-herramientas {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.6rem;
+}
+
+.buscador {
+    width: 14rem;
+    padding: 0.6rem 0.8rem;
+    border: 1px solid var(--borde);
+    border-radius: 4px;
+    background-color: var(--bg-card);
+    color: var(--texto);
+    font-size: 0.95rem;
+}
+
+/* ---------- Resumen ---------- */
+
+.metricas {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+    gap: 1rem;
+    margin-bottom: 1.5rem;
+}
+
+.metrica {
+    display: flex;
+    flex-direction: column;
+    gap: 0.3rem;
+    padding: 1.2rem;
+    border: 1px solid var(--borde);
+    border-top: 3px solid var(--red);
+    background-color: var(--bg-card);
+}
+
+.metrica > span {
+    color: var(--texto-suave);
+    font-size: 0.85rem;
+    font-weight: 700;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+}
+
+.metrica strong {
+    font-family: 'Oswald', sans-serif;
+    font-size: 2.4rem;
+    line-height: 1;
+}
+
+.metrica small {
+    color: var(--texto-suave);
+}
+
+.bloque {
+    margin-bottom: 1.5rem;
+    padding: 1.4rem;
+    border: 1px solid var(--borde);
+    background-color: var(--bg-card);
+}
+
+.bloque h2 {
+    margin: 0 0 0.8rem;
+    font-family: 'Oswald', sans-serif;
+    font-size: 1.3rem;
+}
+
+.bloque p {
+    margin: 0 0 1rem;
+    color: var(--texto-suave);
+    line-height: 1.6;
+}
+
+.acciones-rapidas {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.6rem;
+}
+
+.boton-peligro-suave:hover {
+    border-color: var(--red);
+    color: var(--red);
+}
+
+/* ---------- Tablas ---------- */
+
+.tabla-contenedor {
+    overflow-x: auto;
+    border: 1px solid var(--borde);
+    background-color: var(--bg-card);
+}
+
+.tabla {
+    width: 100%;
+    min-width: 640px;
+    border-collapse: collapse;
+}
+
+.tabla th {
+    padding: 0.8rem 1rem;
+    border-bottom: 1px solid var(--borde);
+    color: var(--texto-suave);
+    font-size: 0.78rem;
+    letter-spacing: 0.06em;
+    text-align: left;
+    text-transform: uppercase;
+    white-space: nowrap;
+}
+
+.tabla td {
+    padding: 0.8rem 1rem;
+    border-bottom: 1px solid var(--borde-suave);
+    vertical-align: middle;
+}
+
+.tabla tbody tr:last-child td {
+    border-bottom: 0;
+}
+
+.tabla tbody tr:hover {
+    background-color: var(--bg-alt);
+}
+
+.tabla td strong {
+    display: block;
+}
+
+.tabla td small {
+    display: block;
+    margin-top: 0.2rem;
+    color: var(--texto-suave);
+    font-size: 0.85rem;
+}
+
+.sin-salto {
+    white-space: nowrap;
+}
+
+.celda-principal {
+    display: flex;
+    align-items: center;
+    gap: 0.8rem;
+}
+
+.miniatura {
+    width: 4.5rem;
+    aspect-ratio: 426 / 235;
+    object-fit: cover;
+    border-radius: 4px;
+    flex: 0 0 auto;
+}
+
+.celda-acciones {
+    width: 1%;
+    white-space: nowrap;
+    text-align: right;
+}
+
+.boton-tabla {
+    padding: 0.4rem 0.8rem;
+    border: 1px solid var(--borde);
+    border-radius: 4px;
+    background: transparent;
+    color: var(--texto);
+    font-size: 0.85rem;
+    cursor: pointer;
+    transition:
+        border-color 0.15s ease,
+        color 0.15s ease;
+}
+
+.boton-tabla:hover {
+    border-color: var(--texto-suave);
+}
+
+.boton-tabla + .boton-tabla {
+    margin-left: 0.4rem;
+}
+
+.boton-tabla-peligro:hover {
+    border-color: var(--red);
+    color: var(--red);
+}
+
+.estado {
+    display: inline-block;
+    padding: 0.2rem 0.6rem;
+    border: 1px solid var(--borde);
+    border-radius: 999px;
+    color: var(--texto-suave);
+    font-size: 0.8rem;
+}
+
+.estado-si {
+    border-color: var(--red);
+    background-color: var(--bg-tinte);
+    color: var(--acento-texto);
+}
+
+.tabla-sin-resultados,
+.vacio {
+    padding: 2rem;
+    border: 1px dashed var(--borde);
+    color: var(--texto-suave);
+    text-align: center;
+}
+
+.tabla-sin-resultados {
+    margin: 1rem 0 0;
+}
+
+.vacio p {
+    margin: 0 0 1rem;
+}
+
+/* ---------- Responsive ---------- */
+
+@media (max-width: 860px) {
+    .panel {
+        grid-template-columns: 1fr;
+    }
+
+    .panel-menu {
+        position: static;
+        height: auto;
+        gap: 0.8rem;
+        padding: 1rem;
+        border-right: 0;
+        border-bottom: 1px solid var(--borde);
+    }
+
+    .panel-nav,
+    .panel-herramientas {
+        flex-direction: row;
+        flex-wrap: wrap;
+    }
+
+    .panel-nav button {
+        border-left: 0;
+        border-bottom: 3px solid transparent;
+    }
+
+    .panel-nav button.activo {
+        border-bottom-color: var(--red);
+    }
+
+    .panel-herramientas {
+        margin-top: 0;
+        padding-top: 0.6rem;
+    }
+
+    .panel-herramientas button,
+    .panel-herramientas a {
+        font-size: 0.85rem;
+        padding: 0.4rem 0.6rem;
+    }
+
+    .panel-contenido {
+        padding: 1.5rem 1rem 3rem;
+    }
+
+    .buscador {
+        flex: 1;
+        width: auto;
+    }
+}

@@ -17,7 +17,7 @@
 .tutorial-tarjeta {
     position: fixed;
     z-index: 2002;
-    width: min(340px, calc(100vm - 24px));
+    width: min(340px, calc(100vw - 24px));
     padding: 1.2rem;
     background: var(--bg-card);
     color: var(--texto);
@@ -78,17 +78,36 @@
 
 /* Botón "?" del header */
 .ayuda {
+    flex: 0 0 auto;
     width: 2.2rem;
     height: 2.2rem;
-    margin-right: 0.5rem;
-    border: 2px solid var(--salmon);
+    padding: 0;
+    margin-right: 0.6rem;
+    border: 2px solid var(--acento-texto);
     border-radius: 50%;
     background: transparent;
-    color: var(--salmon);
+    color: var(--acento-texto);
+    font-size: 1rem;
     font-weight: 700;
     cursor: pointer;
     display: flex;
     justify-content: center;
     align-items: center;
     text-align: center;
+    transition:
+        background-color 0.2s ease,
+        color 0.2s ease;
+}
+
+.ayuda:hover {
+    background-color: var(--acento-texto);
+    color: var(--bg);
+}
+
+@media (max-width: 600px) {
+    .ayuda {
+        width: 2rem;
+        height: 2rem;
+        margin-right: 0.4rem;
+    }
 }
