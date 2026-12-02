@@ -1,25 +1,46 @@
 @import url(./colores.css);
 
 .inicio1 {
+    position: relative;
+    overflow: hidden;
     min-height: 110vh;
     width: 100%;
     display: flex;
     align-items: center;
     padding: 4rem 5%;
     box-sizing: border-box;
-    background-image:
-        linear-gradient(to left,
-            rgba(0, 0, 0, 0.1) 0%,
-            rgba(0, 0, 0, 0.3) 40%,
-            rgba(0, 0, 0, 0.7) 75%,
-            rgba(0, 0, 0, 0.95) 100%),
-        url('../assets/img/Imagen_Inicio.jpeg');
+    background-color: var(--bg);
+}
+
+/* La foto vive en una capa aparte para poder ajustar su brillo sin afectar el texto. */
+.inicio1::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background-image: url('../assets/img/Imagen_Inicio.jpeg');
     background-size: cover;
     background-position: center;
     background-repeat: no-repeat;
+    filter: brightness(0.72) saturate(0.88);
+    z-index: 0;
+}
+
+/* Velo casi uniforme: baja el brillo de toda la foto y evita el foco claro
+   que antes quedaba en la parte derecha. */
+.inicio1::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(to right,
+            rgba(0, 0, 0, 0.68) 0%,
+            rgba(0, 0, 0, 0.56) 55%,
+            rgba(0, 0, 0, 0.52) 100%);
+    z-index: 1;
 }
 
 .contenido-inicio {
+    position: relative;
+    z-index: 2;
     width: min(45rem, 100%);
 }
 
@@ -243,20 +264,24 @@
 }
 
 /* Tema claro */
-[data-tema='claro'] .inicio1 {
-    background-image:
-        linear-gradient(
-            to left,
-            rgba(255, 255, 255, 0) 0%,
-            rgba(255, 255, 255, 0.15) 40%,
-            rgba(255, 255, 255, 0.45) 75%,
-            rgba(255, 255, 255, 0.7) 100%
-        ),
-        url('../assets/img/Imagen_Inicio.jpeg');
+[data-tema='claro'] .inicio1::before {
+    filter: brightness(0.88) saturate(0.8) contrast(0.95);
+}
+
+[data-tema='claro'] .inicio1::after {
+    background: linear-gradient(to right,
+            rgba(246, 243, 238, 0.78) 0%,
+            rgba(246, 243, 238, 0.58) 55%,
+            rgba(246, 243, 238, 0.54) 100%);
+}
+
+[data-tema='claro'] .contenido-inicio h1,
+[data-tema='claro'] .mantra {
+    color: var(--texto);
 }
 
 [data-tema='claro'] .etiqueta > p {
-    color: var(--red);
+    color: var(--red-dark);
 }
 
 [data-tema='claro'] .card-inicio > h1,
@@ -265,9 +290,19 @@
 }
 
 [data-tema='claro'] .secundario {
-    border-color: var(--black);
+    background-color: var(--bg-header);
+    color: var(--texto);
+    border-color: var(--borde);
 }
 
 [data-tema='claro'] .secundario:hover {
-    border-color: var(--);
+    background-color: var(--red);
+    border-color: var(--red);
+    color: var(--white);
+}
+
+[data-tema='claro'] .principal:hover {
+    background-color: var(--red-dark);
+    border-color: var(--red-dark);
+    color: var(--white);
 }

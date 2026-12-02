@@ -154,7 +154,6 @@ body {
 }
 
 .pie1 > div img {
-    filter: invert(1);
     height: 2rem;
     width: auto;
 }
@@ -298,6 +297,48 @@ body {
     line-height: 1;
     padding: 0;
     cursor: pointer;
+}
+
+/* Acceso directo al panel administrativo. */
+.admin-acceso {
+    display: flex;
+    align-items: center;
+    gap: 0.4rem;
+    margin-right: 0.6rem;
+    padding: 0.45rem 0.7rem;
+    border: 1px solid var(--borde);
+    border-radius: 4px;
+    color: var(--texto);
+    background-color: transparent;
+    font-family: 'Oswald', sans-serif;
+    font-size: 0.9rem;
+    letter-spacing: 0.5px;
+    text-decoration: none;
+    transition:
+        background-color 0.2s ease,
+        border-color 0.2s ease,
+        color 0.2s ease;
+}
+
+.admin-acceso:hover {
+    color: var(--white);
+    background-color: var(--red);
+    border-color: var(--red);
+}
+
+.admin-icono {
+    font-size: 1.1rem;
+    line-height: 1;
+}
+
+@media (max-width: 900px) {
+    .admin-acceso {
+        padding: 0.45rem;
+    }
+
+    .admin-texto {
+        display: none;
+    }
 }
 
 body,

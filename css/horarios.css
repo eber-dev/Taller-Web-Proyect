@@ -431,6 +431,26 @@
 }
 
 /* Tema claro */
+[data-tema='claro'] .filtro_disciplina.activo,
+[data-tema='claro'] .filtro_horario.activo {
+    color: var(--white);
+}
+
+[data-tema='claro'] .btn-reservar:hover {
+    color: var(--white);
+}
+
 [data-tema='claro'] .normativa2 > button:hover {
     border-color: var(--red);
+    color: var(--red-dark);
+}
+
+.horarios-vacio {
+    margin: 0;
+    padding: 3rem 1rem;
+    text-align: center;
+    color: var(--texto-suave);
+    font-family: Arial, Helvetica, sans-serif;
+    font-size: 1.1rem;
+    border: 1px dashed var(--borde);
 }

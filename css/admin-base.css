@@ -1,0 +1,334 @@
+/* Estructura general del panel administrativo. */
+
+* {
+    box-sizing: border-box;
+}
+
+[hidden] {
+    display: none !important;
+}
+
+body {
+    margin: 0;
+    padding: 0;
+    min-height: 100vh;
+    background-color: var(--bg);
+    color: var(--texto);
+    font-family: Arial, Helvetica, sans-serif;
+}
+
+/* -------------------- PANTALLA DE ACCESO -------------------- */
+
+.acceso-admin {
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 2rem 1rem;
+    background:
+        radial-gradient(circle at 20% 10%, var(--bg-tinte), transparent 45%),
+        var(--bg);
+}
+
+.acceso-caja {
+    width: min(28rem, 100%);
+    padding: 2.5rem;
+    background-color: var(--bg-card);
+    border: 1px solid var(--borde);
+    border-top: 4px solid var(--red);
+    border-radius: 6px;
+    box-shadow: 0 14px 35px rgba(0, 0, 0, 0.12);
+}
+
+.acceso-caja > h1 {
+    margin: 0;
+    font-family: 'Oswald', sans-serif;
+    font-size: 2.2rem;
+    letter-spacing: 1px;
+    color: var(--texto);
+}
+
+.acceso-caja > h1 > span {
+    color: var(--acento-texto);
+}
+
+.acceso-texto {
+    margin: 0.8rem 0 1.6rem;
+    line-height: 1.5;
+    color: var(--texto-suave);
+}
+
+.acceso-aviso {
+    margin: 1.5rem 0 0;
+    font-size: 0.8rem;
+    line-height: 1.5;
+    color: var(--texto-suave);
+}
+
+.acceso-form {
+    display: flex;
+    flex-direction: column;
+    gap: 0.8rem;
+}
+
+.acceso-form label {
+    display: flex;
+    flex-direction: column;
+    gap: 0.4rem;
+    font-size: 0.85rem;
+    font-weight: bold;
+    letter-spacing: 0.05em;
+    text-transform: uppercase;
+    color: var(--texto-suave);
+}
+
+.acceso-form input {
+    padding: 0.8rem;
+    font-family: inherit;
+    font-size: 1rem;
+    color: var(--texto);
+    background-color: var(--bg);
+    border: 1px solid var(--borde);
+    border-radius: 4px;
+}
+
+.acceso-form input:focus-visible {
+    outline: 2px solid var(--red);
+    outline-offset: 2px;
+}
+
+/* -------------------- BOTONES Y ENLACES -------------------- */
+
+.admin-boton {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.4rem;
+    padding: 0.7rem 1.1rem;
+    font-family: 'Oswald', sans-serif;
+    font-size: 0.9rem;
+    font-weight: bold;
+    letter-spacing: 0.5px;
+    text-transform: uppercase;
+    border: 1px solid transparent;
+    border-radius: 4px;
+    cursor: pointer;
+    transition:
+        background-color 0.2s ease,
+        border-color 0.2s ease,
+        color 0.2s ease;
+}
+
+.admin-boton-principal {
+    color: var(--white);
+    background-color: var(--red);
+    border-color: var(--red);
+}
+
+.admin-boton-principal:hover {
+    background-color: var(--red-dark);
+    border-color: var(--red-dark);
+}
+
+.admin-boton-secundario {
+    color: var(--texto);
+    background-color: transparent;
+    border-color: var(--borde);
+}
+
+.admin-boton-secundario:hover {
+    border-color: var(--red);
+    color: var(--red-dark);
+}
+
+.admin-boton-peligro {
+    color: var(--red-dark);
+    background-color: transparent;
+    border-color: var(--red);
+}
+
+.admin-boton-peligro:hover {
+    color: var(--white);
+    background-color: var(--red);
+}
+
+.admin-enlace {
+    display: inline-block;
+    color: var(--texto-suave);
+    font-family: 'Oswald', sans-serif;
+    font-size: 0.9rem;
+    letter-spacing: 0.5px;
+    text-decoration: none;
+    transition: color 0.2s ease;
+}
+
+.admin-enlace:hover {
+    color: var(--acento-texto);
+}
+
+.admin-error {
+    min-height: 1.2rem;
+    margin: 0;
+    font-size: 0.9rem;
+    color: var(--red);
+}
+
+.admin-aviso {
+    margin: 0 0 1.2rem;
+    padding: 0.9rem 1rem;
+    font-size: 0.9rem;
+    line-height: 1.5;
+    color: var(--texto-suave);
+    background-color: var(--bg-tinte);
+    border-left: 4px solid var(--red);
+}
+
+/* -------------------- PANEL Y CABECERA -------------------- */
+
+.admin-panel {
+    min-height: 100vh;
+    background-color: var(--bg);
+}
+
+.admin-cabecera {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 1rem;
+    padding: 1rem 2rem;
+    background-color: var(--bg-header);
+    border-bottom: 1px solid var(--borde);
+}
+
+.admin-cabecera > h1 {
+    margin: 0;
+    font-family: 'Oswald', sans-serif;
+    font-size: 1.8rem;
+    letter-spacing: 1px;
+}
+
+.admin-cabecera > h1 > span {
+    color: var(--acento-texto);
+}
+
+.admin-cabecera-acciones {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+}
+
+.tema-toggle {
+    width: 2.4rem;
+    height: 2.4rem;
+    padding: 0;
+    font-size: 1.3rem;
+    line-height: 1;
+    color: var(--texto);
+    background-color: transparent;
+    border: 1px solid var(--borde);
+    border-radius: 50%;
+    cursor: pointer;
+}
+
+.tema-toggle:hover {
+    border-color: var(--red);
+}
+
+.admin-main {
+    width: min(1200px, 100%);
+    margin: 0 auto;
+    padding: 2rem;
+}
+
+/* -------------------- PESTAÑAS -------------------- */
+
+.admin-tabs {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+    padding-bottom: 1rem;
+    border-bottom: 1px solid var(--borde);
+    margin-bottom: 1.8rem;
+}
+
+.admin-tab {
+    padding: 0.7rem 1.2rem;
+    font-family: 'Oswald', sans-serif;
+    font-size: 0.95rem;
+    font-weight: bold;
+    letter-spacing: 0.5px;
+    color: var(--texto-suave);
+    background-color: transparent;
+    border: 1px solid var(--borde);
+    border-radius: 4px;
+    cursor: pointer;
+    transition:
+        background-color 0.2s ease,
+        border-color 0.2s ease,
+        color 0.2s ease;
+}
+
+.admin-tab:hover {
+    color: var(--texto);
+    border-color: var(--red);
+}
+
+.admin-tab.activo {
+    color: var(--white);
+    background-color: var(--red);
+    border-color: var(--red);
+}
+
+/* -------------------- CABECERA DE CADA VISTA -------------------- */
+
+.admin-vista-cabecera {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 1rem;
+    margin-bottom: 1.5rem;
+}
+
+.admin-vista-cabecera > div > h2 {
+    margin: 0 0 0.4rem;
+    font-family: 'Oswald', sans-serif;
+    font-size: 1.8rem;
+    letter-spacing: 0.5px;
+}
+
+.admin-vista-cabecera > div > p {
+    margin: 0;
+    color: var(--texto-suave);
+    line-height: 1.5;
+}
+
+/* -------------------- RESPONSIVE -------------------- */
+
+@media (max-width: 700px) {
+    .admin-cabecera {
+        padding: 1rem;
+    }
+
+    .admin-cabecera > h1 {
+        font-size: 1.5rem;
+    }
+
+    .admin-cabecera-acciones {
+        width: 100%;
+        justify-content: space-between;
+    }
+
+    .admin-main {
+        padding: 1.2rem;
+    }
+
+    .admin-vista-cabecera > div > h2 {
+        font-size: 1.5rem;
+    }
+
+    .admin-vista-cabecera > .admin-boton {
+        width: 100%;
+    }
+}

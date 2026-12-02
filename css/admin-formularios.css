@@ -1,0 +1,142 @@
+/* Formularios y filtros del panel administrativo. */
+
+.admin-formulario {
+    margin-bottom: 1.8rem;
+    padding: 1.5rem;
+    background-color: var(--bg-card);
+    border: 1px solid var(--borde);
+    border-top: 4px solid var(--red);
+    border-radius: 6px;
+}
+
+.admin-campos {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: 1rem;
+}
+
+.admin-campos > label {
+    display: flex;
+    flex-direction: column;
+    gap: 0.35rem;
+    font-size: 0.8rem;
+    font-weight: bold;
+    letter-spacing: 0.05em;
+    text-transform: uppercase;
+    color: var(--texto-suave);
+}
+
+.admin-campos input,
+.admin-campos select,
+.admin-campos textarea {
+    width: 100%;
+    padding: 0.65rem 0.8rem;
+    font-family: inherit;
+    font-size: 0.95rem;
+    font-weight: normal;
+    letter-spacing: normal;
+    text-transform: none;
+    color: var(--texto);
+    background-color: var(--bg);
+    border: 1px solid var(--borde);
+    border-radius: 4px;
+}
+
+.admin-campos textarea {
+    min-height: 7rem;
+    resize: vertical;
+}
+
+.admin-campos input:focus-visible,
+.admin-campos select:focus-visible,
+.admin-campos textarea:focus-visible {
+    outline: 2px solid var(--red);
+    outline-offset: 2px;
+}
+
+.admin-campo-ancho {
+    grid-column: 1 / -1;
+}
+
+/* Grupo de casillas para elegir los días de la semana. */
+.admin-dias {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.6rem 1rem;
+    padding: 0.7rem 0.8rem;
+    background-color: var(--bg);
+    border: 1px solid var(--borde);
+    border-radius: 4px;
+}
+
+.admin-dias > label {
+    display: flex;
+    align-items: center;
+    gap: 0.35rem;
+    font-size: 0.9rem;
+    font-weight: normal;
+    letter-spacing: normal;
+    text-transform: none;
+    color: var(--texto);
+}
+
+.admin-dias input,
+.admin-check input {
+    width: auto;
+    accent-color: var(--red);
+}
+
+.admin-check {
+    flex-direction: row !important;
+    align-items: center;
+    gap: 0.5rem !important;
+    padding: 0.7rem 0.8rem;
+    font-size: 0.9rem !important;
+    text-transform: none !important;
+    letter-spacing: normal !important;
+    color: var(--texto) !important;
+    background-color: var(--bg);
+    border: 1px solid var(--borde);
+    border-radius: 4px;
+}
+
+.admin-form-acciones {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.6rem;
+    margin-top: 1rem;
+}
+
+/* Filtros de la vista de reservas. */
+.admin-filtros {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+    margin-bottom: 1.2rem;
+}
+
+.admin-filtro {
+    padding: 0.5rem 0.9rem;
+    font-size: 0.8rem;
+    font-weight: bold;
+    color: var(--texto-suave);
+    background-color: transparent;
+    border: 1px solid var(--borde);
+    border-radius: 4px;
+    cursor: pointer;
+    transition:
+        background-color 0.2s ease,
+        border-color 0.2s ease,
+        color 0.2s ease;
+}
+
+.admin-filtro:hover {
+    color: var(--texto);
+    border-color: var(--red);
+}
+
+.admin-filtro.activo {
+    color: var(--white);
+    background-color: var(--red);
+    border-color: var(--red);
+}

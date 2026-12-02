@@ -480,10 +480,36 @@
 [data-tema='claro'] .carta-disciplina {
     background-color: var(--bg-card);
     border: 2px solid var(--borde);
-    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+    box-shadow: 0 4px 12px rgba(70, 55, 40, 0.12);
 }
 
 [data-tema='claro'] .carta-disciplina:hover {
     border-color: var(--red);
+}
+
+/* Las fotos de las disciplinas bajan un poco de brillo para integrarse al tema claro. */
+[data-tema='claro'] .disciplina-img > img {
+    filter: brightness(0.94) saturate(0.86) contrast(0.97);
+    transition:
+        transform 0.5s,
+        filter 0.5s;
+}
+
+[data-tema='claro'] .carta-disciplina:hover > .disciplina-img > img {
+    filter: brightness(1.02) saturate(0.92) contrast(0.98);
+}
+
+[data-tema='claro'] .disciplina_info > button:hover {
+    color: var(--white);
+}
+
+.servicios-vacio {
+    grid-column: 1 / -1;
+    margin: 0;
+    padding: 3rem 1rem;
+    text-align: center;
+    color: var(--texto-suave);
+    font-family: Arial, Helvetica, sans-serif;
+    font-size: 1.2rem;
 }
 

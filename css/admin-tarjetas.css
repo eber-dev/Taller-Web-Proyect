@@ -1,0 +1,220 @@
+/* Tarjetas de horarios, disciplinas y reservas del panel. */
+
+.admin-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+    gap: 1.2rem;
+}
+
+.admin-tarjeta {
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+    padding: 1.2rem;
+    background-color: var(--bg-hondo);
+    border: 1px solid var(--borde-suave);
+    border-radius: 6px;
+}
+
+.admin-tarjeta-cabecera {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 0.8rem;
+}
+
+.admin-tarjeta-cabecera > h3 {
+    margin: 0;
+    font-family: 'Oswald', sans-serif;
+    font-size: 1.25rem;
+    letter-spacing: 0.5px;
+}
+
+.admin-tag {
+    display: inline-block;
+    flex-shrink: 0;
+    padding: 0.2rem 0.5rem;
+    font-size: 0.7rem;
+    font-weight: bold;
+    letter-spacing: 0.5px;
+    text-transform: uppercase;
+    white-space: nowrap;
+    color: var(--white);
+    background-color: var(--red);
+    border-radius: 3px;
+}
+
+.admin-tag-suave {
+    display: inline-block;
+    padding: 0.2rem 0.5rem;
+    font-size: 0.75rem;
+    color: var(--texto-suave);
+    background-color: transparent;
+    border: 1px solid var(--borde);
+    border-radius: 3px;
+}
+
+.admin-tarjeta-datos {
+    display: flex;
+    flex-direction: column;
+    gap: 0.35rem;
+    font-size: 0.9rem;
+    line-height: 1.45;
+    color: var(--texto-suave);
+}
+
+.admin-tarjeta-datos > p {
+    margin: 0;
+}
+
+.admin-tarjeta-datos strong {
+    color: var(--texto);
+}
+
+.admin-tarjeta-acciones {
+    display: flex;
+    gap: 0.5rem;
+    margin-top: auto;
+}
+
+.admin-tarjeta-acciones .admin-boton {
+    flex: 1;
+    padding: 0.55rem 0.7rem;
+    font-size: 0.8rem;
+}
+
+.admin-tarjeta-imagen {
+    width: 100%;
+    height: 10rem;
+    object-fit: cover;
+    border: 1px solid var(--borde);
+    border-radius: 4px;
+    background-color: var(--bg-alt);
+}
+
+.admin-disciplina-descripcion {
+    margin: 0;
+    font-size: 0.9rem;
+    line-height: 1.5;
+    color: var(--texto-suave);
+}
+
+.admin-tarjeta-beneficio {
+    display: flex;
+    align-items: center;
+    gap: 0.6rem;
+    margin: 0;
+    font-size: 0.9rem;
+    font-weight: bold;
+    color: var(--texto);
+}
+
+.admin-tarjeta-beneficio > img {
+    width: 1.8rem;
+    height: 1.8rem;
+}
+
+.admin-vacio {
+    grid-column: 1 / -1;
+    margin: 0;
+    padding: 2.5rem 1rem;
+    text-align: center;
+    color: var(--texto-suave);
+    border: 1px dashed var(--borde);
+    border-radius: 6px;
+}
+
+/* -------------------- LISTA DE RESERVAS -------------------- */
+
+.admin-reservas-lista {
+    display: flex;
+    flex-direction: column;
+    gap: 1.2rem;
+}
+
+.admin-reserva-grupo {
+    overflow: hidden;
+    background-color: var(--bg-card);
+    border: 1px solid var(--borde);
+    border-radius: 6px;
+}
+
+.admin-reserva-grupo-cabecera {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 0.6rem;
+    padding: 1rem 1.2rem;
+    background-color: var(--bg-alt);
+    border-bottom: 1px solid var(--borde);
+}
+
+.admin-reserva-grupo-cabecera > div > h3 {
+    margin: 0;
+    font-family: 'Oswald', sans-serif;
+    font-size: 1.15rem;
+    letter-spacing: 0.5px;
+}
+
+.admin-reserva-grupo-cabecera > div > p {
+    margin: 0.25rem 0 0;
+    font-size: 0.85rem;
+    color: var(--texto-suave);
+}
+
+.admin-reserva-cantidad {
+    padding: 0.25rem 0.6rem;
+    font-size: 0.75rem;
+    font-weight: bold;
+    color: var(--white);
+    background-color: var(--red);
+    border-radius: 3px;
+}
+
+.admin-reserva-item {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 1rem;
+    padding: 1rem 1.2rem;
+    border-bottom: 1px solid var(--borde-suave);
+}
+
+.admin-reserva-item:last-child {
+    border-bottom: none;
+}
+
+.admin-reserva-datos > strong {
+    display: block;
+    margin-bottom: 0.25rem;
+    color: var(--texto);
+}
+
+.admin-reserva-datos > p {
+    margin: 0.15rem 0;
+    font-size: 0.9rem;
+    color: var(--texto-suave);
+}
+
+.admin-reserva-acciones {
+    display: flex;
+    align-items: center;
+}
+
+/* -------------------- RESPONSIVE -------------------- */
+
+@media (max-width: 600px) {
+    .admin-tarjeta-acciones {
+        flex-direction: column;
+    }
+
+    .admin-reserva-item {
+        align-items: stretch;
+    }
+
+    .admin-reserva-acciones .admin-boton {
+        width: 100%;
+    }
+}
