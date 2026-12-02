@@ -5,7 +5,6 @@
     </section>
 
     <h1>HORARIOS DE ENTRENAMIENTO</h1>
-    <button type="button" class="mis-reservas">MIS RESERVAS</button>
 </div>
 
 <div class="horario2">
@@ -19,11 +18,11 @@
 
     <div class="totales">
         <div>
-            <h2>44</h2>
+            <h2 id="total-clases">0</h2>
             <p>CLASES/SEM</p>
         </div>
         <div>
-            <h2>5</h2>
+            <h2 id="total-disciplinas">0</h2>
             <p>DISCIPLINAS</p>
         </div>
         <div>
@@ -36,25 +35,7 @@
 <div class="horario3">
     <div class="bloque1">
         <p>FILTRAR:</p>
-        <div>
-            <button class="filtro_disciplina" data-info="FULL">TODAS</button>
-
-            <button class="filtro_disciplina" data-info="MUAY THAI">
-                MUAY THAI
-            </button>
-
-            <button class="filtro_disciplina" data-info="BRAZILIAN JIU-JITSU">
-                JIU JITSU
-            </button>
-
-            <button class="filtro_disciplina" data-info="BOXEO">BOXEO</button>
-
-            <button class="filtro_disciplina" data-info="MMA">MMA</button>
-
-            <button class="filtro_disciplina" data-info="ACONDICIONAMIENTO">
-                ACONDICIONAMIENTO
-            </button>
-        </div>
+        <div id="filtros-disciplina"></div>
     </div>
     <div class="bloque2">
         <p>TURNOS:</p>
@@ -73,38 +54,7 @@
 </div>
 
 <div class="horario4">
-    <div class="horario-grupo">
-        <section class="grupo-header">
-            <div class="grupo-titulo">
-                <span class="cuadro-rojo"></span>
-                <h2>LUNES, MIÉRCOLES Y VIERNES</h2>
-            </div>
-            <span class="contador-sesiones" id="contador-1">0 SESIONES DISPONIBLES</span>
-        </section>
-        <div class="filtrado1 grid-cartas"></div>
-    </div>
-
-    <div class="horario-grupo">
-        <section class="grupo-header">
-            <div class="grupo-titulo">
-                <span class="cuadro-rojo"></span>
-                <h2>MARTES Y JUEVES</h2>
-            </div>
-            <span class="contador-sesiones" id="contador-2">0 SESIONES DISPONIBLES</span>
-        </section>
-        <div class="filtrado2 grid-cartas"></div>
-    </div>
-
-    <div class="horario-grupo">
-        <section class="grupo-header">
-            <div class="grupo-titulo">
-                <span class="cuadro-rojo"></span>
-                <h2>SÁBADOS · MASTERCLASSES & SPARRING</h2>
-            </div>
-            <span class="contador-sesiones" id="contador-3">0 SESIONES DISPONIBLES</span>
-        </section>
-        <div class="filtrado3 grid-cartas"></div>
-    </div>
+    <div id="grupos-horarios"></div>
 </div>
 
 <div class="horario5">

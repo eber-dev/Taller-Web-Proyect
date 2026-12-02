@@ -99,9 +99,7 @@
     gap: 0.6rem;
 }
 
-.reserva-actions button,
-.reserva-item button,
-.mis-reservas {
+.reserva-actions button {
     padding: 0.7rem 1rem;
     font-family: 'Oswald', sans-serif;
     font-weight: bold;
@@ -113,9 +111,7 @@
     transition: all 0.3s ease;
 }
 
-.reserva-actions button:hover,
-.reserva-item button:hover,
-.mis-reservas:hover {
+.reserva-actions button:hover {
     color: var(--white);
     background-color: var(--red);
 }
@@ -126,37 +122,6 @@
     background-color: var(--red);
 }
 
-.reserva-list {
-    display: flex;
-    flex-direction: column;
-    gap: 0.6rem;
-    max-height: 50vh;
-    margin: 0 0 1.2rem;
-    padding: 0;
-    overflow: auto;
-    list-style: none;
-}
-
-.reserva-item {
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    gap: 1rem;
-    padding: 0.8rem;
-    background-color: var(--bg-hondo);
-    border: 1px solid var(--borde-suave);
-}
-
-.reserva-item p {
-    margin: 0.2rem 0 0;
-    font-size: 0.9rem;
-    color: var(--texto-suave);
-}
-
 .reserva-vacio {
     color: var(--texto-suave);
-}
-
-.mis-reservas {
-    margin-top: 1rem;
 }

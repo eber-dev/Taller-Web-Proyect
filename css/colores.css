@@ -40,19 +40,33 @@
 }
 
 [data-tema='claro'] {
-    --bg: #f5f5f5;
-    --bg-header: #ffffff;
-    --bg-alt: #eaeaea;
-    --bg-card: #ffffff;
-    --bg-card-2: #e4e4e4;
-    --bg-hondo: #ececec;
-    --texto: #171a1a;
-    --texto-suave: #555555;
-    --borde: #d4d4d4;
-    --borde-suave: #e2e2e2;
+    /* Rojos un poco más oscuros para que se lean bien sobre fondos claros. */
+    --red: #c4121a;
+    --red-dark: #9c0e15;
+    --red-deep: #7a0b10;
+    --salmon: #c25b55;
+    --salmon-light: #e8a29d;
+    --salmon-dark: #a53e39;
+
+    /* Tonos cálidos y suaves para no cansar la vista. */
+    --bg: #f6f3ee;
+    --bg-header: #fffdf9;
+    --bg-alt: #eee8df;
+    --bg-card: #fffdf9;
+    --bg-card-2: #f3ede4;
+    --bg-hondo: #faf7f2;
+    --texto: #23201d;
+    --texto-suave: #5c554d;
+    --borde: #d8d0c4;
+    --borde-suave: #e6dfd5;
     --acento-texto: var(--red-dark);
-    --texto-medio: #3a3a3a;
-    --bg-tinte: #fbecec;
-    --seleccion: #fdeaea;
+    --texto-medio: #453f39;
+    --bg-tinte: #f9e9e7;
+    --seleccion: #f6dfdd;
+    --white: #ffffff;
+    --gray: #8a8178;
+    --gray-dark: #6b625a;
+    --border: #d8d0c4;
+    --border-light: #e6dfd5;
     color-scheme: light;
 }
