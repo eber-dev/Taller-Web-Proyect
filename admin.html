@@ -1,0 +1,440 @@
+<!doctype html>
+<html lang="es">
+    <head>
+        <meta charset="UTF-8" />
+        <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+        <title>Panel Administrativo | Bushido Academy</title>
+        <script>
+            try {
+                const guardado = localStorage.getItem('tema');
+                const tema =
+                    guardado ||
+                    (matchMedia('(prefers-color-scheme: light)').matches
+                        ? 'claro'
+                        : 'oscuro');
+                document.documentElement.dataset.tema = tema;
+            } catch {}
+        </script>
+        <link rel="stylesheet" href="./css/colores.css" />
+        <link rel="stylesheet" href="./css/admin-base.css" />
+        <link rel="stylesheet" href="./css/admin-formularios.css" />
+        <link rel="stylesheet" href="./css/admin-tarjetas.css" />
+        <link rel="preconnect" href="https://fonts.googleapis.com" />
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+        <link
+            href="https://fonts.googleapis.com/css2?family=Oswald:wght@200..700&display=swap"
+            rel="stylesheet"
+        />
+    </head>
+
+    <body>
+        <!-- Pantalla de acceso. Solo se ve cuando no hay una sesión iniciada. -->
+        <div class="acceso-admin" id="acceso-admin">
+            <main class="acceso-caja">
+                <h1>BUSHIDO <span>ADMIN</span></h1>
+                <p class="acceso-texto">
+                    Ingresa la contraseña para administrar horarios, disciplinas
+                    y reservas.
+                </p>
+
+                <form class="acceso-form" id="form-acceso">
+                    <label>
+                        Contraseña
+                        <input
+                            type="password"
+                            name="clave"
+                            autocomplete="current-password"
+                            required
+                        />
+                    </label>
+                    <p class="admin-error" id="error-acceso"></p>
+                    <button
+                        type="submit"
+                        class="admin-boton admin-boton-principal"
+                    >
+                        ENTRAR AL PANEL
+                    </button>
+                </form>
+
+                <a class="admin-enlace" href="./index.html">VOLVER AL SITIO</a>
+                <p class="acceso-aviso">
+                    Acceso local de demostración. La contraseña se cambia en
+                    <strong>js/admin/auth.js</strong>.
+                </p>
+            </main>
+        </div>
+
+        <!-- Panel principal. Se muestra después de iniciar sesión. -->
+        <div class="admin-panel" id="panel-admin" hidden>
+            <header class="admin-cabecera">
+                <h1>BUSHIDO <span>ADMIN</span></h1>
+
+                <div class="admin-cabecera-acciones">
+                    <a class="admin-enlace" href="./index.html">VER SITIO</a>
+                    <button
+                        class="tema-toggle"
+                        type="button"
+                        aria-label="Cambiar tema"
+                    >
+                        ☀️
+                    </button>
+                    <button
+                        class="admin-boton admin-boton-secundario"
+                        id="cerrar-sesion"
+                        type="button"
+                    >
+                        SALIR
+                    </button>
+                </div>
+            </header>
+
+            <main class="admin-main">
+                <nav class="admin-tabs" aria-label="Secciones del panel">
+                    <button
+                        class="admin-tab activo"
+                        type="button"
+                        data-vista="horarios"
+                    >
+                        HORARIOS
+                    </button>
+                    <button
+                        class="admin-tab"
+                        type="button"
+                        data-vista="disciplinas"
+                    >
+                        DISCIPLINAS
+                    </button>
+                    <button
+                        class="admin-tab"
+                        type="button"
+                        data-vista="reservas"
+                    >
+                        RESERVAS
+                    </button>
+                </nav>
+
+                <!-- ================= VISTA HORARIOS ================= -->
+                <section class="admin-vista" id="vista-horarios">
+                    <div class="admin-vista-cabecera">
+                        <div>
+                            <h2>GESTIÓN DE HORARIOS</h2>
+                            <p>
+                                Agrega, edita o elimina las clases que aparecen
+                                en la sección de horarios.
+                            </p>
+                        </div>
+                        <button
+                            class="admin-boton admin-boton-principal"
+                            id="nuevo-horario"
+                            type="button"
+                        >
+                            NUEVO HORARIO
+                        </button>
+                    </div>
+
+                    <form class="admin-formulario" id="form-horario" hidden>
+                        <input type="hidden" name="id" />
+
+                        <div class="admin-campos">
+                            <label>
+                                Disciplina
+                                <input
+                                    name="disciplina"
+                                    list="lista-disciplinas-horario"
+                                    required
+                                />
+                            </label>
+
+                            <label>
+                                Modalidad
+                                <input
+                                    name="modalidad"
+                                    placeholder="Ej: Todos los niveles"
+                                    required
+                                />
+                            </label>
+
+                            <label>
+                                Sección o grupo
+                                <input
+                                    name="seccion"
+                                    list="lista-secciones-horario"
+                                    placeholder="Ej: LUNES, MIÉRCOLES Y VIERNES"
+                                    required
+                                />
+                            </label>
+
+                            <label>
+                                Hora de inicio
+                                <input name="horaInicio" type="time" required />
+                            </label>
+
+                            <label>
+                                Hora de fin
+                                <input name="horaFin" type="time" required />
+                            </label>
+
+                            <label>
+                                Turno
+                                <select name="turnoFiltro" required>
+                                    <option value="MAÑANA">MAÑANA</option>
+                                    <option value="TARDE / NOCHE">
+                                        TARDE / NOCHE
+                                    </option>
+                                </select>
+                            </label>
+
+                            <label>
+                                Lugar
+                                <input
+                                    name="lugar"
+                                    placeholder="Ej: TATAMI PRINCIPAL"
+                                    required
+                                />
+                            </label>
+
+                            <label>
+                                Instructor
+                                <input
+                                    name="instructor"
+                                    placeholder="Nombre del instructor"
+                                    required
+                                />
+                            </label>
+
+                            <label>
+                                Cargo del instructor
+                                <input
+                                    name="cargo"
+                                    placeholder="Ej: KRU CERTIFICADO WBC"
+                                    required
+                                />
+                            </label>
+
+                            <label>
+                                Iniciales
+                                <input
+                                    name="iniciales"
+                                    maxlength="3"
+                                    placeholder="Ej: CT"
+                                />
+                            </label>
+
+                            <label>
+                                Texto del botón
+                                <input
+                                    name="accionText"
+                                    placeholder="RESERVAR PLAZA"
+                                />
+                            </label>
+
+                            <label class="admin-campo-ancho">
+                                Días de la semana
+                                <div class="admin-dias">
+                                    <label
+                                        ><input
+                                            type="checkbox"
+                                            name="dias"
+                                            value="Lunes"
+                                        />
+                                        Lunes</label
+                                    >
+                                    <label
+                                        ><input
+                                            type="checkbox"
+                                            name="dias"
+                                            value="Martes"
+                                        />
+                                        Martes</label
+                                    >
+                                    <label
+                                        ><input
+                                            type="checkbox"
+                                            name="dias"
+                                            value="Miércoles"
+                                        />
+                                        Miércoles</label
+                                    >
+                                    <label
+                                        ><input
+                                            type="checkbox"
+                                            name="dias"
+                                            value="Jueves"
+                                        />
+                                        Jueves</label
+                                    >
+                                    <label
+                                        ><input
+                                            type="checkbox"
+                                            name="dias"
+                                            value="Viernes"
+                                        />
+                                        Viernes</label
+                                    >
+                                    <label
+                                        ><input
+                                            type="checkbox"
+                                            name="dias"
+                                            value="Sábado"
+                                        />
+                                        Sábado</label
+                                    >
+                                    <label
+                                        ><input
+                                            type="checkbox"
+                                            name="dias"
+                                            value="Domingo"
+                                        />
+                                        Domingo</label
+                                    >
+                                </div>
+                            </label>
+
+                            <label class="admin-campo-ancho admin-check">
+                                <input type="checkbox" name="requiereReserva" />
+                                Necesita reserva
+                            </label>
+                        </div>
+
+                        <p class="admin-error" id="error-horario"></p>
+
+                        <div class="admin-form-acciones">
+                            <button
+                                class="admin-boton admin-boton-principal"
+                                type="submit"
+                            >
+                                GUARDAR HORARIO
+                            </button>
+                            <button
+                                class="admin-boton admin-boton-secundario"
+                                id="cancelar-horario"
+                                type="button"
+                            >
+                                CANCELAR
+                            </button>
+                        </div>
+                    </form>
+
+                    <div class="admin-grid" id="lista-horarios-admin"></div>
+
+                    <datalist id="lista-disciplinas-horario"></datalist>
+                    <datalist id="lista-secciones-horario"></datalist>
+                </section>
+
+                <!-- ================= VISTA DISCIPLINAS ================= -->
+                <section class="admin-vista" id="vista-disciplinas" hidden>
+                    <div class="admin-vista-cabecera">
+                        <div>
+                            <h2>GESTIÓN DE DISCIPLINAS</h2>
+                            <p>
+                                Cada disciplina se muestra como tarjeta en la
+                                página de servicios.
+                            </p>
+                        </div>
+                        <button
+                            class="admin-boton admin-boton-principal"
+                            id="nueva-disciplina"
+                            type="button"
+                        >
+                            NUEVA DISCIPLINA
+                        </button>
+                    </div>
+
+                    <form class="admin-formulario" id="form-disciplina" hidden>
+                        <input type="hidden" name="id" />
+
+                        <div class="admin-campos">
+                            <label>
+                                Nombre
+                                <input
+                                    name="nombre"
+                                    placeholder="Ej: KARATE DO"
+                                    required
+                                />
+                            </label>
+
+                            <label>
+                                Beneficio
+                                <input
+                                    name="beneficio"
+                                    placeholder="Ej: Control y Precisión"
+                                    required
+                                />
+                            </label>
+
+                            <label>
+                                Icono
+                                <select
+                                    name="icono"
+                                    id="select-icono"
+                                    required
+                                ></select>
+                            </label>
+
+                            <label>
+                                Imagen
+                                <input
+                                    name="imagen"
+                                    placeholder="./assets/img/01_Karate.jpg"
+                                    required
+                                />
+                            </label>
+
+                            <label class="admin-campo-ancho">
+                                Descripción
+                                <textarea
+                                    name="descripcion"
+                                    rows="4"
+                                    required
+                                ></textarea>
+                            </label>
+                        </div>
+
+                        <p class="admin-error" id="error-disciplina"></p>
+
+                        <div class="admin-form-acciones">
+                            <button
+                                class="admin-boton admin-boton-principal"
+                                type="submit"
+                            >
+                                GUARDAR DISCIPLINA
+                            </button>
+                            <button
+                                class="admin-boton admin-boton-secundario"
+                                id="cancelar-disciplina"
+                                type="button"
+                            >
+                                CANCELAR
+                            </button>
+                        </div>
+                    </form>
+
+                    <div class="admin-grid" id="lista-disciplinas-admin"></div>
+                </section>
+
+                <!-- ================= VISTA RESERVAS ================= -->
+                <section class="admin-vista" id="vista-reservas" hidden>
+                    <div class="admin-vista-cabecera">
+                        <div>
+                            <h2>RESERVAS DE CLASES</h2>
+                            <p id="resumen-reservas">0 reservas registradas.</p>
+                        </div>
+                    </div>
+
+                    <p class="admin-aviso">
+                        Estas reservas están guardadas en este navegador. Si el
+                        sitio se abre en otro dispositivo, no aparecerán aquí.
+                    </p>
+
+                    <div class="admin-filtros" id="filtros-reservas"></div>
+                    <div
+                        class="admin-reservas-lista"
+                        id="lista-reservas-admin"
+                    ></div>
+                </section>
+            </main>
+        </div>
+
+        <script src="./js/admin/principal.js" type="module"></script>
+    </body>
+</html>
